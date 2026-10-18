@@ -1,0 +1,685 @@
+{
+  "id": "wrong-numbers",
+  "title": "Wrong Numbers",
+  "version": 1,
+  "blurb": "A night switchboard in 1927, three operators, and a number from a town that burned in 1908.",
+  "pitch": "Ada Quill wants the 1908 page to stand. Emory Pike wants the call answered. Hollis Vane wants the pair's fate in his own hands. The room does not change. The lamps do. Every choice is a real roll.",
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada Quill",
+      "threadId": "ada-log",
+      "traits": [
+        {
+          "id": "board-memory",
+          "label": "Board Memory",
+          "difficulty": -2,
+          "advantage": false
+        },
+        {
+          "id": "steady-hands",
+          "label": "Steady Hands",
+          "difficulty": 0,
+          "advantage": true
+        },
+        {
+          "id": "night-fatigue",
+          "label": "Night Fatigue",
+          "difficulty": 1,
+          "advantage": false
+        }
+      ]
+    },
+    {
+      "id": "emory",
+      "name": "Emory Pike",
+      "threadId": "emory-caller",
+      "traits": [
+        {
+          "id": "quick-ear",
+          "label": "Quick Ear",
+          "difficulty": -2,
+          "advantage": false
+        },
+        {
+          "id": "soft-voice",
+          "label": "Soft Voice",
+          "difficulty": 0,
+          "advantage": true
+        },
+        {
+          "id": "green-nerves",
+          "label": "Green Nerves",
+          "difficulty": 1,
+          "advantage": false
+        }
+      ]
+    },
+    {
+      "id": "hollis",
+      "name": "Hollis Vane",
+      "threadId": "hollis-line",
+      "traits": [
+        {
+          "id": "wire-sense",
+          "label": "Wire Sense",
+          "difficulty": -2,
+          "advantage": false
+        },
+        {
+          "id": "patient-hands",
+          "label": "Patient Hands",
+          "difficulty": 0,
+          "advantage": true
+        },
+        {
+          "id": "bad-knee",
+          "label": "Bad Knee",
+          "difficulty": 1,
+          "advantage": false
+        }
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "id": "ada-log",
+      "characterId": "ada",
+      "label": "the 1908 page that says wrong number"
+    },
+    {
+      "id": "emory-caller",
+      "characterId": "emory",
+      "label": "the voice that knows his name"
+    },
+    {
+      "id": "hollis-line",
+      "characterId": "hollis",
+      "label": "the trunk his father cut and never filed"
+    }
+  ],
+  "endings": [
+    {
+      "id": "end-record",
+      "title": "Filed Under Wrong Number",
+      "text": "The window is grey, and it is six. The auditor is on the stair. The Vesper jack is dark, and the morning's line for it is the one already on the 1908 page: wrong number. Ada Quill is at the board, and that page is what the morning keeps. Emory Pike is in the room, and the town that burned has no circuit up. Hollis Vane is at the test board, the pair is still in the cable, and his father's missing order is still missing.",
+      "resolves": [
+        "ada-log",
+        "emory-caller",
+        "hollis-line"
+      ]
+    },
+    {
+      "id": "end-answered",
+      "title": "The Call Is Answered",
+      "text": "The window is grey, and it is six. The auditor is on the stair. A cord is seated in the Vesper jack, and the lamp over it is steady. Ada Quill is at the board, and the 1908 page is not the line the morning will keep. Emory Pike is in the room, and Vesper is on a live circuit out of this board. Hollis Vane is at the test board, the pair is intact, and the order his father never filed is still unfiled.",
+      "resolves": [
+        "ada-log",
+        "emory-caller",
+        "hollis-line"
+      ]
+    },
+    {
+      "id": "end-dead-line",
+      "title": "Dead Line",
+      "text": "The window is grey, and it is six. The auditor is on the stair. The Vesper lamp is dark, and it does not come back. Ada Quill is at the board, the 1908 page is still in the room, and the page is not what settled the trunk. Emory Pike is in the room, and no voice from Vesper is on a cord. Hollis Vane is at the test board, and the copper toward the burned town is open.",
+      "resolves": [
+        "ada-log",
+        "emory-caller",
+        "hollis-line"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "nine-oclock-test",
+      "title": "The Nine O'Clock Test",
+      "setting": "It is nine, and the window is black. The room holds the switchboard, the supervisor's desk under the window, and the test board on the back wall. Ada Quill is at the board, Emory Pike is on the near stool, and Hollis Vane is at the test board. A Vesper jack winks, and a voice on it says Emory Pike's name once. The 1908 page is in the drawer, and it already says wrong number. The card over the desk says the auditor is due at six.",
+      "objective": "The Vesper jack is down and a voice has said Emory's name. Decide whether that wink is logged as a wrong number, answered, or bridged to the test set.",
+      "choices": [
+        {
+          "id": "ada-log-the-drop",
+          "label": "Log the wink as a wrong number and finish the test",
+          "actor": "ada",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "board-memory"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You ink the test line before the wink fades: Vesper, wrong number, nine sharp. The supervisor's blotter takes it clean, and the jack goes dark on the board without a cord in it.",
+              "next": "long-distance-hour",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Your pen catches on a wet blot and the nine o'clock line runs together. You rewrite it twice, and the wink is gone before the ink dries, but the log still reads wrong number when you hold it to the lamp.",
+              "next": "long-distance-hour",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You chase a second wink that never comes and lose the hour between nine and ten at the desk, shuffling cards while the board ticks. When you look up, the small hours are closer and the long-distance lamps are already warming.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You write Vesper once, wrong number once, and initial the margin the way the auditor likes. The test board's lamps settle, and the room holds only the heat of the cords that are not plugged.",
+              "next": "long-distance-hour",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "emory-answer-the-wink",
+          "label": "Answer the jack that said your name",
+          "actor": "emory",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "quick-ear"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You lift the cord and hear your name again, softer, with a town on the wire you do not recognize. You answer with your exchange and the voice goes quiet, leaving only the hiss of an open pair somewhere north.",
+              "next": "long-distance-hour",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Your hand shakes on the plug and the cord slips half seated. The voice says your name once more and cuts, and you are left with a warm jack and no number to write.",
+              "next": "long-distance-hour",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You freeze on the stool until the ten o'clock chime on the wall passes unheard. The hour goes by with the Vesper lamp winking alone, and when you reach for the cord the voice has already moved on to long-distance.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You seat the plug on the first try and keep your voice low. The wire gives you a street and a year, 1908, then nothing, as if the town were waiting for you to speak first.",
+              "next": "long-distance-hour",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "hollis-bridge-the-jack",
+          "label": "Bridge the Vesper jack to the test set",
+          "actor": "hollis",
+          "roll": {
+            "die": "2d6",
+            "dc": 9,
+            "tags": [
+              "wire-sense"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You clip the pair to the test set and watch the ohms settle. The voice comes through the earpiece thin but clear, and you note the bridge on the back-board chalk without touching the supervisor's log.",
+              "next": "long-distance-hour",
+              "resolves": []
+            },
+            "failure": {
+              "text": "The clip skates on old solder and you burn a finger. The bridge holds long enough for one syllable of Emory's name on the jack, then the test set hum goes flat.",
+              "next": "long-distance-hour",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You rebuild the bridge twice while the clock walks past ten. The lost hour leaves long-distance lamps lit before you have a reading, and the test set still shows an open you cannot explain.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "The bridge seats sweet. You hear the Vesper pair breathe through the set like a lung, and you chalk the trunk code your father never filed, just to see if the numbers match.",
+              "next": "long-distance-hour",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-distance-hour",
+      "title": "The Long-Distance Hour",
+      "setting": "It is past ten, and the window is black. Long-distance lamps are lit for an exchange with no office on the board. The card over the desk says the auditor is due at six. The room is the same room.",
+      "objective": "Long-distance is lighting an exchange with no office, and the voice is reading 1908 addresses. Decide whether to time the ring and leave it, write the address, or hold the pair.",
+      "choices": [
+        {
+          "id": "ada-time-the-ring",
+          "label": "Time the ring and leave the cord down",
+          "actor": "ada",
+          "roll": {
+            "die": "d20",
+            "tier": "easy",
+            "tags": [
+              "night-fatigue"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You count the rings against your watch and let the cord hang. The exchange with no office keeps talking to itself, and you mark only the interval on the scratch pad.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You miscount under a yawn and plug in for half a breath before you catch yourself. The lamps flutter, and you pull the cord again with shaking hands.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You doze between rings and wake to find eleven gone on the wall clock. The hour slides past while the long-distance lamps hold, and the supervisor's desk is still waiting for a page you never opened.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You time three clean cycles and chalk the average on the frame. The board stays dark on that office, and your watch keeps the only record.",
+              "next": "the-desk",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "emory-write-the-address",
+          "label": "Write the address the voice is reading",
+          "actor": "emory",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "soft-voice"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You copy the street and the year as the voice spells them, letter by letter. The carbon copy is smudged but readable, and you slide it under the blotter without reading it aloud.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "failure": {
+              "text": "The voice speeds up and you lose a line. You write what you catch, tear the sheet, and start again while the lamps pulse on the mystery exchange.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You reach for a fresh sheet and the voice stops for the whole eleventh hour. When it returns, you are copying on the wrong page, and the small hours have arrived without a clean address.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You take dictation in a whisper, matching the voice's pace. The address ends on a house number that is not on any pole card in the rack.",
+              "next": "the-desk",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "hollis-hold-the-pair",
+          "label": "Hold the pair on the test set and listen for the open",
+          "actor": "hollis",
+          "roll": {
+            "die": "d10",
+            "dc": 6,
+            "tags": [
+              "patient-hands"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You keep the clips seated while the ohms wander. Somewhere in the trunk you hear the open your father swore he filed, and you mark the drift on the chalk frame.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Your knee buckles and you shift weight; the clip pops free. The pair goes dead on the set, and you spend minutes finding the sweet spot again.",
+              "next": "the-desk",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You hold too long, fighting a cramp, and miss the whole eleventh hour on the wall. The test set cools while long-distance talks without you, and the desk drawer stays shut for another turn of the clock.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "The reading holds steady under your hands. You hear the burned town's prefix in the hiss, clear as if the fire never took the office.",
+              "next": "the-desk",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-desk",
+      "title": "The Supervisor's Desk",
+      "setting": "It is the small hours, the window still black, not yet six. The card over the desk says the auditor is due at six. The 1908 log is in the drawer. The board is up, and the room is the same room.",
+      "objective": "The 1908 log is in the drawer and the auditor is due at six. Decide whether the page stands as written, whether Emory reads it for his name, or whether Hollis matches it to a cable.",
+      "choices": [
+        {
+          "id": "ada-open-the-drawer",
+          "label": "Open the drawer and leave the 1908 page as it stands",
+          "actor": "ada",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "steady-hands"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You draw the page on its nail and read wrong number twice without flinching. You slide it back square with the blotter and leave the drawer a finger open for the auditor.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "failure": {
+              "text": "The drawer sticks and you wrench it, tearing the corner of the page. You flatten it with a ruler, but the crease will show in morning light.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You hunt for a rubber band and lose another hour while the wall clock crosses toward four. The page stays in the drawer, but the test board is live before you meant to walk back to it.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You handle the page with both steady hands and never smudge the line. The wrong number stands as it stood in 1908, and the drawer closes without a sound.",
+              "next": "the-test-board",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "emory-read-his-name",
+          "label": "Read the page for your family's name",
+          "actor": "emory",
+          "roll": {
+            "die": "d20",
+            "tier": "easy",
+            "tags": [
+              "green-nerves"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You read down the column of names and find yours beside a Vesper trunk you have never plugged. You memorize the line and fold the page back without marking it.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Your eyes skip a row and you read the wrong family twice. You close the drawer on a cold sweat, unsure whether the name was there at all.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You stare at the page until the four o'clock tick passes unused. The hour goes by with the drawer open on your knees, and the test board lamps wake before you have a verdict on the name.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You find the name on the first pass, written in a hand that is not the supervisor's. You whisper it once and let the paper fall back into the dark.",
+              "next": "the-test-board",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "hollis-match-the-cable",
+          "label": "Match the page's cable code to the rack",
+          "actor": "hollis",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "bad-knee"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You limp to the rack and pull the card that matches the page's code. The pair on the card is the one your father cut, and the order beside it is still blank.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You pull the wrong card and compare twice before you see it. Your knee throbs while you walk the rack again, fingers oily on the brass tags.",
+              "next": "the-test-board",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You kneel too long at the low row and miss the hour when the window should have changed. When you stand, the test board is already humming, and the cable code is still in your hand unread.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "The match is exact: same mile, same trunk, same missing order. You slot the card back and chalk a dot only you will understand at six.",
+              "next": "the-test-board",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-test-board",
+      "title": "The Test Board",
+      "setting": "The window is black, and it is not yet six. The test board on the back wall is live. The card over the desk says the auditor is due at six. The room is the same room.",
+      "objective": "Prove where the pair goes — by the pole card, by asking the voice, or by walking the miles on the test set.",
+      "choices": [
+        {
+          "id": "ada-count-the-poles",
+          "label": "Count the poles on the old card out to the sixth mile",
+          "actor": "ada",
+          "roll": {
+            "die": "d20",
+            "tier": "veryHard",
+            "tags": [
+              "board-memory"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You walk the pole marks with your finger until the sixth mile rings true. The Vesper trunk on the card matches the chalk on the test frame, and you know where the pair should land when six comes.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You lose count on a faded mark and start again. The card's ink ghosts under your thumb, and you are still one mile short when the board lamps brighten for the last hour.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You miscount past the sixth mile and have to flatten the card twice. The breath you spend erasing the wrong mark leaves your thumb raw, and the true sixth mile blurs until you count the poles again from the first notch.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You count without a stumble, memory carrying what the lamp cannot. The sixth mile is Vesper, and the pole card agrees with the 1908 line in the drawer.",
+              "next": "six-oclock",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "emory-ask-the-voice",
+          "label": "Ask the voice what mile it is standing on",
+          "actor": "emory",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "quick-ear"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You speak into the open jack and the voice answers with a mile marker and a year. You write nothing, only listen, and the test board lamps steady as if the wire approved.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "failure": {
+              "text": "The voice gives you static instead of a mile. You ask twice, get your own name back, and let the jack go dark between tries.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You hesitate on the question and the wire hisses empty. The syllables you meant to speak vanish with the static, and you have to wet your lips and ask again while the test lamps hum.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "The voice says sixth mile before you finish the question. You repeat it once for Hollis at the test set, and the room holds the answer like a held breath.",
+              "next": "six-oclock",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "hollis-walk-the-miles",
+          "label": "Step the miles off on the test set, one ohm at a time",
+          "actor": "hollis",
+          "roll": {
+            "die": "d20",
+            "tier": "easy",
+            "tags": [
+              "patient-hands"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You dial the set one ohm at a time until the sixth mile lights. The reading matches your father's missing trunk, and the pair on the board waits for a hand at six.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Your hand slips on the fourth mile and you back up. The set spits a spark that tastes like copper, and you start the walk again with burned fingers.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "complication": {
+              "text": "A knee buckle sends you to the stool, and the fourth-mile reading slips off the scale. You walk the ohms again with burned patience, one click at a time, until the sixth mile finally holds.",
+              "next": "six-oclock",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "Each ohm clicks under patient hands until the sixth mile sings. You chalk the reading and nod to Ada without speaking.",
+              "next": "six-oclock",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "six-oclock",
+      "title": "Six O'Clock",
+      "setting": "The window is grey, and it is six. The auditor is on the stair. The Vesper jack is ringing. The card over the desk is still the card that named six. The room is the same room.",
+      "objective": "The auditor is on the stair and the Vesper jack is ringing. Decide whether the page is filed, the cord is plugged, or the pair is opened.",
+      "choices": [
+        {
+          "id": "ada-file-the-page",
+          "label": "Read the auditor the 1908 line: wrong number",
+          "actor": "ada",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "steady-hands"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You meet the auditor on the landing with the page flat in your hand and read wrong number clear. The Vesper jack goes dark on the board, and the morning log takes the 1908 line without an argument.",
+              "next": "end-record",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Your voice cracks on the second word and the auditor makes you repeat it. Behind you Emory seats the cord in the ringing jack; the lamp steadies while the 1908 page stays loose in your hand, not yet the morning's line.",
+              "next": "end-answered",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You read the line too fast and the auditor asks for the cord. Hollis opens the pair at the test board before you finish the sentence; the Vesper lamp gutters once and goes out, leaving the stair in silence.",
+              "next": "end-dead-line",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You read once, steady, and the auditor writes without looking at the jack. The lamp dies when the line is filed, and the page goes back into the morning book.",
+              "next": "end-record",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "emory-plug-the-cord",
+          "label": "Plug the ringing jack and let the call through",
+          "actor": "emory",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "soft-voice"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You seat the cord while the auditor is still on the stair. The lamp steadies, the voice from Vesper fills the room once, and the morning will not be the 1908 line.",
+              "next": "end-answered",
+              "resolves": []
+            },
+            "failure": {
+              "text": "The plug sticks and you force it as the auditor enters. The jack dies under your hand, and when Hollis wrenches the test clip the copper toward the burned town springs open, hissing once in the grey room.",
+              "next": "end-dead-line",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You fumble the cord and it falls short of the jack. Ada reads the 1908 line aloud to the auditor on the stair; the Vesper lamp goes dark, and the morning log takes the wrong number while the plug hangs empty in your hand.",
+              "next": "end-record",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You plug on the first ring and keep your voice low for the wire. The call runs through the board clean, and the auditor stops on the top step to listen.",
+              "next": "end-answered",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "hollis-open-the-pair",
+          "label": "Open the pair at the test board and leave it open",
+          "actor": "hollis",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "wire-sense"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You break the pair at the test set and let the copper toward Vesper go open. The lamp on the jack dies and does not return, and the auditor smells ozone on the stair.",
+              "next": "end-dead-line",
+              "resolves": []
+            },
+            "failure": {
+              "text": "The clip flies when you reach for the pair and scores the board. Ada reads the page to the auditor, Emory's plug never seats, and the Vesper jack stays dark with the copper still tucked in the cable jacket.",
+              "next": "end-record",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You open too hard and the auditor flinches at the spark, but the pair stays closed. Emory drives the plug home on the Vesper jack while the 1908 page stays on the desk unread — the lamp burns steady, and Ada's hand never reaches the morning book.",
+              "next": "end-answered",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You open the pair with a steady hand and leave it hanging. The wire toward the burned town breathes open air, and the morning has no ring left in the Vesper lamp.",
+              "next": "end-dead-line",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

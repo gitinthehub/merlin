@@ -65,7 +65,8 @@
   var DOOR = [
     { id: "cinder-mile" },
     { id: "pale-hand" },
-    { id: "nickel-coast" }
+    { id: "nickel-coast" },
+    { id: "wrong-numbers" }
   ];
 
   function list() {

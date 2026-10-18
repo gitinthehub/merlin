@@ -123,6 +123,7 @@ var Stories;
   require(path.join(root, "arcs/pale-hand.js"));
   require(path.join(root, "arcs/cinder-mile.js"));
   require(path.join(root, "arcs/nickel-coast.js"));
+  require(path.join(root, "arcs/wrong-numbers.js"));
   if (process.env.MERLIN_HEAD) {
     vm.runInNewContext(read("stories.js"), global, { filename: "stories.js" });
     Stories = global.OronathStories;
@@ -133,15 +134,18 @@ var Stories;
 
 assert(typeof Stories.door === "function", "Stories.door is a function");
 var door = typeof Stories.door === "function" ? Stories.door() : [];
-assert(door.length === 3, "door has 3 rows");
+assert(door.length === 4, "door has 4 rows");
 assert(door[0] && door[0].id === "cinder-mile", "door[0] id cinder-mile");
 assert(door[1] && door[1].id === "pale-hand", "door[1] id pale-hand");
 assert(door[2] && door[2].id === "nickel-coast", "door[2] id nickel-coast");
 assert(door[2] && door[2].playable, "door[2] playable");
-assert(door[2] && !door[2].awaiting, "no awaiting row remains on the door");
 assert(door[2] && door[2].title === "The Nickel Coast", "door[2] title The Nickel Coast");
+assert(door[3] && door[3].id === "wrong-numbers", "door[3] id wrong-numbers");
+assert(door[3] && door[3].playable, "door[3] playable");
+assert(door[3] && !door[3].awaiting, "no awaiting row remains on the door");
+assert(door[3] && door[3].title === "Wrong Numbers", "door[3] title Wrong Numbers");
 
-var doorIds = { "cinder-mile": true, "pale-hand": true, "nickel-coast": true };
+var doorIds = { "cinder-mile": true, "pale-hand": true, "nickel-coast": true, "wrong-numbers": true };
 var reg = global.OronathArcBundles || {};
 assert(reg["last-signal"], "last-signal is registered");
 assert(!doorIds["last-signal"], "last-signal is registered and not a door row");

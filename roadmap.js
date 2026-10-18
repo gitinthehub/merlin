@@ -148,7 +148,7 @@
         { id: "2.18", name: "Third story: The Nickel Coast", status: "done" },
         { id: "2.19", name: "Door gains the third card", status: "done" },
         { id: "2.20", name: "Tests and docs", status: "done" },
-        { id: "2.21", name: "Fourth story: Wrong Numbers", status: "not started" },
+        { id: "2.21", name: "Fourth story: Wrong Numbers", status: "done" },
         { id: "2.22", name: "Cinder Mile rewrite", status: "done" },
         { id: "2.23", name: "Rewrite tests and proof", status: "done" },
         { id: "2.24", name: "Ending prose obeys the route-independence rule", status: "done" },
