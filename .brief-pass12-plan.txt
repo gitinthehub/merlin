@@ -1,0 +1,22 @@
+PLANNING PHASE — MERLIN PASS 12. You are in READ-ONLY mode: do not modify files, do not run write commands, do not commit or push.
+
+OUTPUT CONTRACT — your final message must be the plan itself, not a summary of it and not an acknowledgement.
+
+Begin your final message with the literal line:
+
+PLAN — MERLIN PASS 12: the Daily Curse share line
+
+Then these numbered sections, in this order, with these exact headings:
+
+1. CONFIRMED CAUSE — the defect located in the live repository, with file and line references.
+2. THE FIX — the specific change you would make, per file, with the exact strings and formats you propose.
+3. PROTECTED FILES — the list of files that must not change.
+4. NEW TESTS — the specific assertions you would add, stated as the exact expected strings.
+5. RISKS — anything that could regress, and how you would check it.
+6. NOT IN SCOPE — what you are deliberately not doing and why.
+
+Do not reply with a plan outline, a "here's what I found" preamble, or a request for more information. The plan text is the deliverable.
+
+=== THE BRIEF ===
+
+Read `.brief-pass12-plan.txt` in this workspace for the full brief. Summary: one confirmed bug in the Daily Curse share line, found by the pass-11 QA reviewer and independently reproduced. Produce the plan against the live repository, not from this summary.

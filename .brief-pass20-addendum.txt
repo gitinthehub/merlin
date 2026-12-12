@@ -1,0 +1,75 @@
+ADDENDUM — pass 20, Wrong Numbers (read after your plan of the same pass)
+
+Your plan is accepted on: the cast, the traits, the three threads, the five chapters and their
+objectives, the premise and the room, the per-choice faces for the engine, the test list, the wiring
+list and the prohibitions. One structural decision is rejected and must be reworked before the build.
+
+## What is rejected and why
+
+Every choice outside Ada's success road ends the run in a single roll (your sections 2 and 3). Two of
+the three operators can therefore never carry the player past chapter one: pick Emory in chapter one
+and the shift is over. A fifteen-choice arc in which ten choices are one-roll endings is a one-roll
+arc for two thirds of the play, and the chapter count on the card becomes a promise the graph does not
+keep. It also makes your rank table vacuous — with every ending tied at rank 1, the ordering assertion
+passes without testing anything.
+
+## The rule that replaces it
+
+The night advances on every road. Concretely:
+
+- R1. Edges only go forward in hour order, and NO road out of chapters 1–4 may end the run. `next` for
+  all four roads of every choice in chapters 1–4 is another chapter id. Only the final chapter carries
+  endings.
+- R2. Each chapter's `success` and `bonus` lead to a later chapter; so do its `complication` and
+  `failure`, with the cost carried in that road's own prose (a lost hour, a cord down, a page
+  unread). `complication.next !== failure.next` still holds, and neither may equal the choice's own
+  chapter.
+- R3. Roads may skip at most one hour (chapter N to N+1 or N+2) so that every path visits at least
+  three chapters, and the consequence text must say that the hour went by when a road skips.
+- R4. The final chapter's three choices carry the three endings: `success`/`bonus` to that choice's own
+  ending, `complication` and `failure` to the other two, all four destinations pairwise distinct where
+  the engine allows. Endings are reached only from the final chapter, so every ending is at six
+  o'clock and the auditor on the stair is true for everyone who reads it.
+- R5. Chapters 2–5 are now multi-entrance. Each of their `setting` strings may state only the world and
+  the hour — the room, the board's state, the window, the clock, the card over the desk — and nothing
+  a particular arrival established. List every arrival for every chapter in the revised plan and check
+  each setting sentence against all of them. The specific facts (which cord, which page, which pair)
+  belong in consequence text, which is per-road, not in a setting.
+- R6. Objectives stay as you wrote them, but each objective must name a decision its own three choices
+  can actually reach. If an objective promised a decision whose road now leads elsewhere, change the
+  objective.
+
+## Rank table, revised
+
+Rank destinations once, arc-wide, by how much of the night the operators still hold: the final chapter
+highest, then the latest hour, down to the earliest. Endings are ranked above every chapter, and the
+three endings are ranked among themselves only if the story genuinely distinguishes them; a tie is
+acceptable and must be written as a tie. Keep `rank(bonus) >= rank(success) >= rank(failure) >=
+rank(complication)` per choice and print the per-choice line again with the real numbers — it must be
+non-trivial at least wherever a choice has four distinct destinations. State plainly which choices are
+tied and why.
+
+## Ending prose
+
+Endings now collect many more chains than the 109/124 you counted. Recount them with the new graph and
+keep the discipline: each ending states the room, the hour, and the fate of all three characters, and
+nothing a player did. Re-check every sentence against the one-roll question — with the new graph, the
+cheapest way into an ending is a single failed roll in the final chapter, so an ending may not assume
+the player spent the night productively.
+
+## What to send back
+
+Do not re-emit the whole plan. Reply with these sections only, beginning with the literal line
+
+PLAN REVISION — Wrong Numbers (pass 20)
+
+1. Chapter graph, revised: every chapter, every arrival into it, and every road with its destination.
+2. The revised rank table plus the per-choice ordering line for all fifteen choices.
+3. Every chapter setting rewritten to the world-and-hour rule, with the arrival list it was checked
+   against.
+4. Any objective you had to change, and what it now says.
+5. New route-chain counts into each ending, and the one-roll entry points into each.
+6. The structural assertions the test must add for R1–R4 (named exactly), so the new graph rule is
+   enforced and not merely described.
+
+Still a plan pass: do not write or edit files, do not run commands that write to the repo.

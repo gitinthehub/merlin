@@ -1,0 +1,83 @@
+OUTPUT CONTRACT — READ THIS FIRST
+
+Implement now. Do not reply with a plan or an acknowledgement. Your final message begins with the
+literal line:
+
+PASS 20 PROSE FIX REPORT
+
+This is a small, exact correction pass on `arcs/wrong-numbers.json` in /Users/cloud/Developer/merlin.
+An independent review found eleven prose defects. Fix exactly those, regenerate the bundle, re-run the
+suites, and stop. Do not change structure, counts, ids, rolls, tiers, dc, tags, actors, destinations,
+or any test.
+
+## A. Objective over-claim (the page's location)
+
+`the-test-board` is reachable by roads that never opened the drawer (the long-distance hour's
+complications), so its objective may not say the page is on the desk.
+
+- Chapter `the-test-board`, `objective` becomes exactly:
+  "Prove where the pair goes — by the pole card, by asking the voice, or by walking the miles on the test set."
+
+## B. A failure text that gives the wrong character the name
+
+- `hollis-bridge-the-jack`, `failure.text`: the voice on the jack says **Emory's** name, not Hollis's.
+  Rewrite so the fragment heard is "Emory's name". Keep everything else (clip skates on old solder, a
+  burned finger, the bridge holds a moment, the test set goes flat) and keep `next` as it is.
+
+## C. Three complication texts that break the fourth wall
+
+Each of these currently narrates the arc's own graph ("every road here still ends at six", "six is the
+only door left on the board", "there is nowhere else for this hour to go"). Rewrite each as in-world
+prose: a minimum-face complication in `the-test-board`, where six is the only chapter ahead, must cost
+something real in the fiction (breath, a reading lost, fingers, minutes, a wrong mile) without telling
+the reader about routes.
+
+- `ada-count-the-poles`, `complication.text`
+- `emory-ask-the-voice`, `complication.text`
+- `hollis-walk-the-miles`, `complication.text`
+
+## D. Roads whose text does not establish the ending they lead to
+
+Each ending states fixed facts, and every road that lands on it must leave those facts true in its own
+text. Six roads do not. Rewrite each of these texts (only the text; `next` and `resolves` stay):
+
+`end-answered` asserts: a cord is seated in the Vesper jack and its lamp is steady; the 1908 page is not
+the line the morning will keep; Vesper is on a live circuit; the pair is intact.
+- `ada-file-the-page`, `failure.text` — currently "Emory reaches for the ringing jack"; it must leave
+  the cord **seated**, the lamp steady, and the page not settled as the morning's line.
+- `hollis-open-the-pair`, `complication.text` — currently says "Ada files anyway", which contradicts
+  the page not being the morning's line. It must leave the cord seated and the page **not** filed.
+
+`end-record` asserts: the Vesper jack is dark; the morning's line is the one already on the 1908 page;
+the town has no circuit up; the pair is still in the cable.
+- `emory-plug-the-cord`, `complication.text` — currently says "the trunk opens on the back board",
+  which contradicts the pair still being in the cable. It must end with nothing connected, the jack
+  dark, and the old line standing.
+- `hollis-open-the-pair`, `failure.text` — must leave the jack **dark** and the pair **still in the
+  cable** (the clip flies; nobody opens the copper).
+
+`end-dead-line` asserts: the Vesper lamp is dark and does not come back; no voice is on a cord; the
+copper toward the burned town is open.
+- `ada-file-the-page`, `complication.text` — currently ends "on one ringing lamp"; the lamp must die.
+- `emory-plug-the-cord`, `failure.text` — currently "Hollis is already reaching"; the copper must
+  actually be **open** by the end of the text.
+
+Write each replacement in the same voice and length as the road it replaces (2–4 sentences, period
+detail, no summary language). Do not add a new fact that the next chapter's setting would have to
+carry, and do not touch any road's destination.
+
+## E. Regenerate and verify
+
+1. `node tools/build-arc.js --from arcs/wrong-numbers.json --out arcs/wrong-numbers.js`
+2. `node -e "const a=require('./arc.js');const e=a.validateArc(require('./arcs/wrong-numbers.json'));console.log(e.ok, JSON.stringify(e.errors))"` → `true []`
+3. `node tests/wrong-numbers.test.js` → `wrong-numbers ok`
+4. `node tests/front-door.test.js` → `front-door ok`
+5. Every other suite in `tests/`, one at a time: `arc`, `build-arc`, `characters`, `cinder-mile`, `dice`, `engine`, `front-door`, `last-signal`, `loop`, `nickel-coast`, `oronath-ui`, `pale-hand`, `persist`, `stories`, `wrong-numbers` — each prints its own `ok` line.
+6. `git status --short` — the only changed paths must be `arcs/wrong-numbers.json`, `arcs/wrong-numbers.js` and the pass-20 wiring already in the working tree (`stories.js`, `index.html`, `oronath.html`, `README.md`, `ROADMAP.md`, `roadmap.js`, `tests/front-door.test.js`, `tests/wrong-numbers.test.js`). Nothing else.
+
+## F. Prohibitions
+
+- Do not change any `next`, `resolves`, id, label, actor, `roll`, chapter order, setting, ending text, or test assertion.
+- Do not touch any file outside `arcs/wrong-numbers.json` and the regenerated `arcs/wrong-numbers.js`.
+- Do not hand-edit `arcs/wrong-numbers.js`.
+- Do not git add, commit, push, or open a PR.

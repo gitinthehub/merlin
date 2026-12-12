@@ -1,0 +1,201 @@
+OUTPUT CONTRACT — READ THIS FIRST
+Begin your reply with the literal line:
+
+PLAN — Wrong Numbers (pass 20)
+
+Then give exactly these numbered sections, in this order, and nothing else:
+1. Cast, traits and threads
+2. Chapter graph: every chapter, its entrance or entrances, and where every road leads
+3. Destination rank table (arc-wide, worst to best) plus the per-choice ordering check
+4. Full choice table: id, actor, die, tier, tags, and the destination of all four roads
+5. Endings, and the route-independence check, sentence by sentence
+6. Tests: each new or changed assertion, named exactly
+7. Wiring edits: exact file and exact change for stories.js, index.html, oronath.html, README.md, ROADMAP.md, roadmap.js
+8. Build order, the commands you will run, and the bite proof
+9. Files that must not change
+10. Risks: anything the engine cannot express, or any place the story wants a rule the engine does not have
+
+This is a PLAN pass. Do not write, edit or create any file. Do not run a command that writes to the repo.
+
+--- BRIEF ---
+
+Repo: /Users/cloud/Developer/merlin (github.com/gitinthehub/merlin, live https://merlin-dnd.netlify.app).
+Task: author arc four, "Wrong Numbers", as roadmap item 2.21, wire it to the front door, test it, and
+update both roadmap files. This is pass 20. Nothing is pushed this pass; the work is a local commit.
+
+## What already exists, and what you must read
+
+- `arcs/nickel-coast.json` — the shape to copy exactly (top-level keys: id, title, version, blurb,
+  pitch, characters, threads, endings, chapters). Six chapters, three choices in most, nineteen
+  choices, three endings. Read it whole.
+- `arcs/nickel-coast.js` — the GENERATED bundle. Never hand-edit it; `tools/build-arc.js --from`
+  writes it. Its committed bytes must be reproducible from the JSON.
+- `arc.js` — `validateArc`. The gate. Read what it rejects before designing the graph.
+- `tests/nickel-coast.test.js` — the test template: node-only, reads `MERLIN_HEAD` for bite proof,
+  rebuilds the bundle into a temp file and compares bytes, checks registration, denylist, actor
+  spread, roads, and walks choices through the engine.
+- `stories.js` — `DOOR` is the front-door list; `entryFor()` derives title/blurb/chapterCount/cast
+  from the arc, so no story copy belongs in HTML.
+- `front.js` — renders the door client-side. No change should be needed for a fourth card.
+- `index.html`, `oronath.html` — each loads the bundles with plain `<script>` tags. A bundle missing
+  from either file cannot be played on that surface.
+- `tests/front-door.test.js` — asserts the door has 3 rows, their ids and titles, that no awaiting row
+  remains, and that Last Signal is registered but not a door row.
+- `README.md` — carries the bundle list and the suite list.
+- `ROADMAP.md` and `roadmap.js` — both carry the milestone list; they drift apart when only one is
+  edited. `ROADMAP.md` says so at the top of the file.
+
+## Hard project constraints
+
+- Vanilla and dependency-free for anything the browser loads: no `package.json`, no build step, no
+  bundler, no runtime network request, and NO ES MODULES. IIFE → `window.*` → plain `<script>`. The
+  app must keep working from `file://`. Node scripts stay zero-dependency.
+- These files must stay BYTE-IDENTICAL: `engine.js`, `ui.js`, `data.js`, `dice-view.js`, `style.css`,
+  `dice.js`, `arc.js`, `characters.js`, `loop.js`, `persist.js`, `oronath-ui.js`, `front.js`,
+  `castle.html`. The arc is data plus a generated bundle plus wiring; no engine change is authorised
+  in this pass. If the story needs something the engine cannot route on, say so in section 10 and
+  design within the engine instead.
+- No key in anything the browser loads. The bundle is produced by the keyless `--from` path.
+- One Oronath save slot (`oronath.save.v1`). Do not add storage keys or touch save/migration code.
+- Legacy sources stay: `arcs/last-signal.*`, `sample-arc.js`, `castle.html`, `data.js` are preserved
+  and remain loadable. Do not delete, rename or migrate anything.
+
+## The owner's concept (fixed) and the spine this pass must realise
+
+Owner's one-line brief, recorded in ROADMAP.md 2.21: **a 1920s night telephone exchange, one room,
+three operators, calls from a town that burned in 1908.** That is the whole of the approved concept;
+the following spine is this pass's design decision and the plan must realise it, not replace it.
+
+- Setting: a city telephone exchange, 1927, the night shift, ALL FIVE CHAPTERS IN ONE ROOM — the
+  switchboard, the supervisor's desk, and the test board on the back wall. Chapters are hours of the
+  same shift. Nothing may move the scene to another building, a cellar, the burned town, or the
+  street; the room's state (heat, cords, the board's lamps, the window going grey) carries the change.
+- The burned town is **Vesper**, six miles out on the old road, burned in 1908. Its exchange still
+  lists in the city's subscriber records, and the number that keeps dropping is one of Vesper's.
+- Cast, exactly three operators, original names:
+  - **Ada Quill** — chief operator, nineteen years at the board, on it the night Vesper burned.
+    Thread `ada-log`: the 1908 page in the supervisor's desk is in her hand and says "wrong number".
+    Traits: `board-memory` (difficulty -2), `steady-hands` (advantage), `night-fatigue` (+1).
+  - **Emory Pike** — first week on nights. Thread `emory-caller`: a voice on the board knows his
+    name, and his family came out of Vesper. Traits: `quick-ear` (-2), `soft-voice` (advantage),
+    `green-nerves` (+1).
+  - **Hollis Vane** — wire chief, works the test board in the same room. Thread `hollis-line`: his
+    father cut Vesper's trunk in 1908 and never filed the order; the copper is still in the cable.
+    Traits: `wire-sense` (-2), `patient-hands` (advantage), `bad-knee` (+1).
+  - The three wants must be genuinely incompatible: Ada wants the record to stand, Emory wants to
+    answer the call, Hollis wants the line's disposition settled in his own hands.
+- Five chapters, three choices each, FIFTEEN choices, actor spread exactly 5/5/5, one of the nine
+  traits as the `tags` of at least one roll, and at least one `2d6` and one `d10` roll among the
+  fifteen (the rest `d20`). All difficulties through the engine's own tiers, no invented system.
+- Chapters, in order, each with an objective that names a decision its own three choices offer:
+  1. `nine-oclock-test` — The Nine O'Clock Test. The routine hourly test of every trunk; one jack
+     drops and reports a number that was retired with Vesper.
+  2. `long-distance-hour` — The Long-Distance Hour. Long-distance calls arrive from an exchange with
+     no office, reading addresses out of a 1908 directory.
+  3. `the-desk` — The Supervisor's Desk. The 1908 log book is in the drawer; the auditor's car is due
+     at six.
+  4. `the-test-board` — The Test Board. Prove where the pair physically goes: which cable, which pole,
+     which mile.
+  5. `six-oclock` — Six O'Clock. The auditor on the stair and the last call ringing together.
+- Endings, exactly three, one per final-chapter choice on its success road:
+  `end-answered` "The Call Is Answered", `end-dead-line` "Dead Line", `end-record` "Filed Under
+  Wrong Number". Each resolves ALL THREE threads.
+
+## Story-data rules the plan must satisfy and the test must enforce
+
+- Every choice carries `roll: {die, tier, tags}`. A choice cannot be roll-free — "automatic success"
+  is not expressible; the easiest tier is.
+- Every choice carries `success` and `failure` with `text`, `next`, `resolves`. Any `complication`
+  and `bonus` road carries the same. `complication.next !== failure.next`, always: a complication is
+  a distinct road, never the failure again.
+- Rank destinations once, arc-wide, and keep it consistent per choice: `bonus.next` at least as good
+  as `success.next`; `complication.next` no better than `failure.next`. Print that rank table in the
+  plan (section 3) and encode it as an assertion in the test.
+- One entrance per chapter wherever it is expressible: each chapter entered from one road, and the
+  failure roads sent elsewhere. Where a chapter has more than one entrance, list every arrival and
+  make the `setting` true of all of them — a chapter cannot claim a fact only one road established
+  (a crank, a cut cord, a name learned).
+- An ending may state only what is true of the world and of all three characters on EVERY route into
+  it: the room, the hour, the record, and each character's fate at that moment. No narrated action
+  the player took, no object in a place only one road put it, no count and no signature. Chapter one
+  earns the right to name all three at the endings by putting all three on stage before the first
+  choice. In the plan, state the number of distinct route chains into each ending and check each
+  sentence against "could a player arrive here having done none of this?".
+- Every chapter that can be reached from more than one earlier chapter needs its multi-entrance
+  argument written in section 2.
+- Prose: vivid, specific, period-true (1927 exchange work — cords, drops, jacks, the test set, the
+  night supervisor's log). No franchise trade dress and no real company trade names: the denylist the
+  test asserts is absent from BOTH the JSON and the generated bundle is
+  ["AT&T","American Telephone","Western Electric","Bell System","Ma Bell","Stromberg","Kellogg",
+   "Automatic Electric"]. Do not use any of them, and do not use "Bell" as a company name.
+- No sequel hook that promises a fifth arc; the arc must close.
+
+## Tests this pass adds or changes
+
+New `tests/wrong-numbers.test.js`, modelled on `tests/nickel-coast.test.js` (node-only, `MERLIN_HEAD`
+aware), asserting at minimum, each as a separately named assertion:
+1. `arcs/wrong-numbers.json` and `arcs/wrong-numbers.js` exist; `validateArc` ok with zero errors.
+2. id `wrong-numbers`, title `Wrong Numbers`, 5 chapters, 3 endings, 3 characters, 3 threads.
+3. Every ending resolves all three thread ids.
+4. Every chapter has 2–4 choices; no complication shares its failure's destination; success and
+   failure text present for every choice; exactly fifteen choices.
+5. A keyless rebuild of the JSON to a temp path is BYTE-IDENTICAL to the committed
+   `arcs/wrong-numbers.js`.
+6. Requiring the bundle registers `OronathArcBundles["wrong-numbers"]` and sets
+   `OronathArcBundle.id === "wrong-numbers"`.
+7. `Stories.get("wrong-numbers")` returns cast `Ada Quill, Emory Pike, Hollis Vane` and
+   `chapterCount === 5`.
+8. Denylist absent from JSON + bundle.
+9. Actor spread exactly 5/5/5, and every one of the nine trait ids appears as a roll tag at least
+   once.
+10. The road-order assertion from the rank table, checked per choice.
+11. An engine walk: for every choice, drive `Loop` with faces OFF both ends for plain success and
+    failure (a d20 face of 15 and one of 2 with the effective DC between them; 2d6 faces per die) and
+    separately with the die's minimum face (complication) and maximum face (bonus), asserting the
+    reached node equals the declared road. An advantage check consumes two faces — check the tags
+    before writing each fixture.
+12. Ending reachability: every one of the three endings is reached by at least one walked chain.
+
+`tests/front-door.test.js` changes in the same commit: door length 4, `door[3]` id `wrong-numbers`,
+playable, title `Wrong Numbers`, and the "no awaiting row remains on the door" assertion moved to the
+new last row. Keep the assertion that Last Signal is registered and not a door row.
+
+The plan must also name the exact commands for the bite proof: `git archive HEAD` into a temp tree and
+`MERLIN_HEAD=<tree> node tests/wrong-numbers.test.js` must FAIL BY NAME on the counts, the new choice
+ids and the coverage assertions, and `node tests/front-door.test.js` under `MERLIN_HEAD` must fail on
+the fourth row.
+
+## Wiring (exact)
+
+- `stories.js`: append `{ id: "wrong-numbers" }` to `DOOR`, after `nickel-coast`. Nothing else in the
+  file changes.
+- `index.html`: add `<script src="arcs/wrong-numbers.js"></script>` after the nickel-coast script tag
+  and before `front.js`.
+- `oronath.html`: add the same tag after nickel-coast and before `loop.js`.
+- `README.md`: add the new bundle to the bundle list and `node tests/wrong-numbers.test.js` to the
+  suite list; update the "Play a story" sentence to name four stories.
+- `ROADMAP.md`: flip 2.21 from ⬜ not started to ✅ with a deliverables column describing what was
+  built (five chapters, fifteen choices, three endings, the cast and threads, validateArc clean, the
+  route walk and its bite proof); update the v2.2 paragraph line that says "The fourth slot is
+  **Wrong Numbers** (2.21), not started." to state it is built and held for the next push window;
+  and add a changelog entry dated 2026-10-18 at the top of the changelog list reading:
+  "**2026-10-18** — Pass 20 built and held: the fourth story is written. `arcs/wrong-numbers.json` and
+  its keyless bundle — five chapters, fifteen choices, three endings, Ada Quill / Emory Pike / Hollis
+  Vane — validate clean, the door carries a fourth card, and `tests/wrong-numbers.test.js` was proved
+  to bite against the pre-pass tree. Nothing is pushed: the one-push-per-week gate puts this in the
+  2026-10-24 window with the roadmap correction."
+- `roadmap.js`: `{ id: "2.21", name: "Fourth story: Wrong Numbers", status: "done" }`. Run
+  `node --check roadmap.js` after the edit. If any other v2.2 row text needs to match ROADMAP.md, it
+  changes in the same commit.
+
+## Prohibitions (flat — do not do these)
+
+- Do not edit `engine.js`, `ui.js`, `data.js`, `dice-view.js`, `style.css`, `dice.js`, `arc.js`,
+  `characters.js`, `loop.js`, `persist.js`, `oronath-ui.js`, `front.js`, `castle.html`,
+  `sample-arc.js`, `arcs/last-signal.*`, `arcs/pale-hand.*`, `arcs/cinder-mile.*`,
+  `arcs/nickel-coast.*`, `tools/`, or any existing test other than `tests/front-door.test.js`.
+- Do not add a `package.json`, a dependency, a build step, an ES module, a network request, an image
+  asset, or a new storage key.
+- Do not delete, rename or migrate a legacy arc, save or page.
+- Do not hand-edit `arcs/wrong-numbers.js`; it is generated.
+- Do not git add, commit, push, or open a PR.

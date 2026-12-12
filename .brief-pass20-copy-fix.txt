@@ -1,0 +1,25 @@
+OUTPUT CONTRACT — READ THIS FIRST
+
+Implement now, no plan, no acknowledgement. Your final message begins with the literal line:
+
+PASS 20 COPY FIX REPORT
+
+One line in `/Users/cloud/Developer/merlin/oronath.html` is wrong. Its `<meta name="description">` was
+replaced with the front door's copy ("Choose a story: Cinder Mile, The Pale Hand, The Nickel Coast, and
+Wrong Numbers."), but `oronath.html` is the full Oronath picker: it lists every registered arc,
+including **The Last Signal of Oronath**, which the front door deliberately does not carry. The old
+description also carried the page's own promise ("No retries").
+
+Replace exactly that meta `content` value with:
+
+    Oronath stories: Cinder Mile, The Pale Hand, The Nickel Coast, Wrong Numbers and The Last Signal — real dice, no retries.
+
+Nothing else changes. Do not touch `index.html`, any arc, any test, `front.js`, `oronath-ui.js`,
+`stories.js`, `README.md`, `ROADMAP.md` or `roadmap.js`.
+
+Then:
+1. `node tests/stories.test.js` → `stories ok`
+2. `node tests/front-door.test.js` → `front-door ok`
+3. `node tests/oronath-ui.test.js` → `oronath-ui ok`
+4. `git status --short` — report it. The only path this brief changes is `oronath.html`.
+5. Do not git add, commit, push, or open a PR.

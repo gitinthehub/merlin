@@ -1,0 +1,158 @@
+PLANNING BRIEF — MERLIN PASS 12
+================================
+
+Read this file in full before planning. It contains the reproduction, the constraints and
+the evidence you must design tests against.
+
+You are in READ-ONLY plan mode. Do not modify files. Do not commit or push.
+
+
+THE ITEM (source: step 1a, an open bug)
+---------------------------------------
+ROADMAP.md is fully shipped (v1.0, v1.1 and v2.0 are all complete) and all 8 test suites
+pass. So this pass takes source 1a: an open, QA-flagged bug.
+
+The independent QA review committed at `.qa/qa-pass4.md` raised 8 ranked changes. Pass 11
+built items 1,2,3,4,5,7 and the smaller defects. It explicitly DEFERRED item 6, in its own
+commit message:
+
+    "Deferred with reasons in the plan: the daily squares/retry count and an Oronath
+     found-endings list."
+
+This pass takes the Daily Curse half of that deferral: **the share line is not honest about
+what happened in the run.** It is the single most-shared string in the game and it currently
+misdescribes the run.
+
+
+CONFIRMED BUG 1 — a Daily Curse DEATH loses its entire identity in the share line
+------------------------------------------------------------------------------
+`shareLine()` in `engine.js` (around line 609) tests for the death ending FIRST:
+
+    if (eid === "death") {
+      return tombstoneLine() + " · " + url;
+    }
+
+and only afterwards reaches the `if (state.daily)` branch that emits `MERLIN #N`, the hero
+and the dice. So a player who dies on the Daily Curse — the single most common outcome, since
+death is a normal ending in this game — gets a share line with no `MERLIN #N`, no hero name
+and no dice at all. It is indistinguishable from an ordinary non-daily run, which defeats the
+entire purpose of a same-seed daily run that is meant to be compared between players.
+
+REPRODUCED. Driving the real shipped engine path (`startDaily` -> real `chooseOption` and
+`combatAttack` calls to a genuine ending node, in a `vm` with a mock localStorage, with the
+daily date fixed to 2026-09-26):
+
+    daily spec: {"date":"2026-09-26","number":269,"seed":2362601272,"heroId":"vellum"}
+
+    === daily attempt 1 ===
+      ended on:  death  [ending] An Epitaph
+      diceLog:   [15,17,5]
+      shareLine: "Vellum, nun. Mauled to death in the churchyard. Owed 9 gold. · https://merlin-dnd.netlify.app"
+      dailyRec:  {"v":1,"date":"2026-09-26","number":269,"heroId":"vellum","endingId":"death",
+                  "shareLine":"Vellum, nun. Mauled to death in the churchyard. Owed 9 gold. · https://merlin-dnd.netlify.app",
+                  "review":"A short visit. One star."}
+
+Note: the dice WERE rolled (diceLog is `[15,17,5]`) and the daily WAS active, yet none of
+`MERLIN #269`, `Vellum` or the dice appear in the shared string. The information exists in
+state and is discarded by the branch order.
+
+The same death reached WITHOUT the daily flag produces exactly the same string, so the two
+cases cannot be told apart by a reader.
+
+
+CONFIRMED BUG 2 — the daily record cannot say how many attempts were taken
+--------------------------------------------------------------------------
+`readDailyRecord()` / `writeDailyRecord()` in `engine.js` (around lines 580 and 592) persist
+`{v, date, number, heroId, endingId, shareLine, review}`. There is no attempt count anywhere
+in that blob.
+
+`startDaily()` calls `clearSave()` then `newGame()`, and `selectCharacter()` explicitly
+resets `state.diceLog` for a fresh daily run, so `diceLog` describes only the LAST attempt.
+The castle-gate checkpoint (`writeCheckpoint` / `restoreGate`) means a player can restore and
+replay as often as they like. The QA review's words: "'one run a day' isn't really true. The
+share line only reflects the last attempt."
+
+REPRODUCED: two consecutive `startDaily()` calls on the same fixed date produce byte-identical
+`shareLine` output and byte-identical record blobs, and neither carries an attempt count:
+
+    === daily attempt 2 (same seed, replayed) ===
+      ended on:  death  [ending] An Epitaph
+      diceLog:   [15,17,5]
+      shareLine: "Vellum, nun. Mauled to death in the churchyard. Owed 9 gold. · https://merlin-dnd.netlify.app"
+      dailyRec:  (identical to attempt 1)
+
+    attempt count in the record: ABSENT
+    per-check results in the record: ABSENT
+
+
+WHAT THE QA REVIEW ASKED FOR (item 6, verbatim from `.qa/qa-pass4.md`)
+---------------------------------------------------------------------
+    "Make the daily share line honest about retries.
+     What: add one green or red square per check, a retry count, and the link.
+     Why: the checkpoint replays the same dice and you can replay as often as you like, so
+     'one run a day' isn't really true. The share line only reflects the last attempt, and
+     squares read faster than a list of numbers.
+     Where: the Daily Curse share line. Cost: S."
+
+
+REQUIRED BEHAVIOUR
+------------------
+1. A Daily Curse run's share line must ALWAYS carry the daily identity — `MERLIN #N`, the
+   hero, the dice and the URL — including on `death` and on every other ending. A non-daily
+   run's share line must be unchanged in shape from what ships today.
+
+2. The daily share line must show the result of each check, green or red, so a reader can see
+   the shape of the run at a glance instead of parsing a list of numbers. Design the exact
+   glyphs and their counts yourself and state them precisely in the plan.
+
+3. The daily share line must carry an attempt/retry count when the player has taken more than
+   one attempt, and must keep working (and keep its current shape) when there has been exactly
+   one attempt. Persist the attempt count across a page reload via the existing
+   `merlin.daily.v1` key, and make it survive the `v: 1` shape by bumping the version and
+   handling an older record read — a player with an existing record must not get a broken or
+   blank share line. Decide and state whether you bump `v` to 2 and what the migration is.
+
+4. The death tombstone text itself must not change. It is specified copy, it is asserted in
+   `tests/engine.test.js` ("Pip, clerk. Invoiced to death in the ledger. Owed 3 gold."), and
+   pass 11 spent a whole pass making tombstones name the right room. Fix the share line, not
+   the tombstone.
+
+
+STANDING CONSTRAINTS (unchanged, non-negotiable)
+-------------------------------------------------
+- Static site. No `package.json`, no build step, no ES modules, no bundler, no new runtime
+  dependency, no new network call from the client. `file://` must keep working.
+- v1 must not regress. The epitaph card, the guest book, He Remembers You, the wizard jabs,
+  autosave and mid-scene/mid-fight resume, the castle-gate checkpoint, all five endings plus
+  death, the Daily Curse itself, the Oronath surface, and the roadmap page all keep working.
+- `dice.js`, `arc.js`, `characters.js`, `loop.js`, `persist.js`, `sample-arc.js`, `tools/` and
+  everything under `arcs/` are the Oronath v2 engine. Do not touch them. This bug is in the
+  v1 game only.
+- `ROADMAP.md` and `roadmap.js` mirror each other and MUST move in the same commit if the
+  roadmap changes at all. They are not the subject of this pass; if you do not need to change
+  them, do not. Say which you chose and why.
+- `prefers-reduced-motion` is honoured for any new animation. The share line is text; do not
+  add animation to it.
+- No key or secret is ever committed or placed in client code.
+- The repo has no build and no linter. Tests are plain Node scripts that print one `ok` line.
+
+
+THE PLAN YOU MUST PRODUCE
+-------------------------
+Section 2 of your plan must give the EXACT output strings, character for character, for at
+least these four cases, because I will test the built artefact against them literally:
+
+  a) a daily run that reaches a normal ending on the FIRST attempt
+  b) a daily run that DIES on the first attempt
+  c) a daily run that dies after the player has taken a second or third attempt
+  d) a NON-daily run that dies (must keep today's shape)
+
+Section 4 must state each new test as an exact expected substring, so the suite can be checked
+against them without trusting any summary.
+
+Section 3 must name every file that must not change, so I can verify it with
+`git diff --stat HEAD -- <files>` before staging.
+
+Scope discipline: this is ONE item, sized S. Do not plan the Oronath found-endings list — it
+is the other half of pass 11's deferral and it belongs to a different pass. Do not plan any
+UI redesign, no new page, no art, no audio.

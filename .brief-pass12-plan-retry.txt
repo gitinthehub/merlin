@@ -1,0 +1,45 @@
+Your previous invocation returned an EMPTY transcript and produced no plan. Your final message is the deliverable.
+
+OUTPUT CONTRACT — your final message must begin with the literal line:
+
+PLAN — MERLIN PASS 12: the Daily Curse share line
+
+Then these six numbered sections with these exact headings, in this order:
+
+1. CONFIRMED CAUSE
+2. THE FIX
+3. PROTECTED FILES
+4. NEW TESTS
+5. RISKS
+6. NOT IN SCOPE
+
+Do not reply with an acknowledgement, a preamble, a plan outline, or a request for more
+information. Do not ask me to approve anything. Produce the plan now, in this message.
+
+Do not re-read files you have already read in this chat. You have read
+`.brief-pass12-full.txt`, `engine.js` around lines 1020-1060, 1100-1140, 1160-1230,
+1288-1336 and 2425-2450, `ui.js` around 760-830, 896-930 and 1288-1332, `data.js`
+around 1-50, 1795-1825 and 1905-1935, the `index.html` share-line elements, and the
+`tests` directory.
+
+You have already stated the cause correctly: the death branch in `shareLine()` returns
+before the daily line is built, and the daily record has no attempt count. Build the plan
+on that finding and write the plan now.
+
+Section 2 MUST give the exact character-for-character share strings for these four cases:
+
+  (a) a daily run that reaches a normal ending on the FIRST attempt
+  (b) a daily run that DIES on the first attempt
+  (c) a daily run that dies after a second or third attempt
+  (d) a NON-daily run that dies, which must keep today's exact shape:
+      "Vellum, nun. Mauled to death in the churchyard. Owed 9 gold. · https://merlin-dnd.netlify.app"
+
+Section 4 MUST state each new test as an exact expected substring, so the suite can be
+checked against them without trusting any summary.
+
+Section 3 MUST name every file that must not change, so it can be verified with
+`git diff --stat HEAD -- <files>` before staging.
+
+Scope discipline: this is ONE item, sized S. Do not plan the Oronath found-endings list; it
+is the other half of pass 11's deferral and belongs to a different pass. No UI redesign, no
+new page, no art, no audio, no animation on the share line.

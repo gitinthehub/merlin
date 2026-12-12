@@ -1,0 +1,355 @@
+OUTPUT CONTRACT — READ THIS FIRST
+
+Implement now. Do not reply with a plan, an outline or an acknowledgement. Your final message must be
+the build report, beginning with the literal line:
+
+PASS 20 BUILD REPORT
+
+This is the execution brief for pass 20, arc four "Wrong Numbers". The plan and its revision are
+already done; this file supersedes them where they disagree, and the road graph below is the one to
+build. Work in /Users/cloud/Developer/merlin. Stop at a green working tree: do not git add, commit,
+push, or open a PR.
+
+--- SPEC ---
+
+## 1. Files this pass creates or changes
+
+New:
+- `arcs/wrong-numbers.json` — the arc source (authored by you, exactly as specified here).
+- `arcs/wrong-numbers.js` — GENERATED, only by `node tools/build-arc.js --from arcs/wrong-numbers.json --out arcs/wrong-numbers.js`. Never hand-edit it.
+- `tests/wrong-numbers.test.js` — new node-only suite.
+
+Changed:
+- `stories.js` — the `DOOR` array gains `{ id: "wrong-numbers" }` after `nickel-coast`. Nothing else.
+- `index.html` — `<script src="arcs/wrong-numbers.js"></script>` after the nickel-coast tag, before `front.js`. Its `<meta name="description">` sentence that names three stories now names four.
+- `oronath.html` — the same script tag after nickel-coast, before `loop.js`. Same meta-description update.
+- `tests/front-door.test.js` — the door now has four rows.
+- `README.md` — bundle list, suite list, keyless rebuild line, and the "Play a story" sentence.
+- `ROADMAP.md` and `roadmap.js` — roadmap item 2.21, in both, in this same change.
+
+Every other file is untouchable. In particular these must be BYTE-IDENTICAL after the pass:
+`engine.js`, `ui.js`, `data.js`, `dice-view.js`, `style.css`, `dice.js`, `arc.js`, `characters.js`,
+`loop.js`, `persist.js`, `oronath-ui.js`, `front.js`, `castle.html`, `sample-arc.js`,
+`arcs/last-signal.json`, `arcs/last-signal.js`, `arcs/pale-hand.json`, `arcs/pale-hand.js`,
+`arcs/cinder-mile.json`, `arcs/cinder-mile.js`, `arcs/nickel-coast.json`, `arcs/nickel-coast.js`,
+everything under `tools/`, and every test except `tests/front-door.test.js`.
+
+## 2. The arc, top level
+
+```
+id:      "wrong-numbers"
+title:   "Wrong Numbers"
+version: 1
+blurb:   "A night switchboard in 1927, three operators, and a number from a town that burned in 1908."
+pitch:   "Ada Quill wants the 1908 page to stand. Emory Pike wants the call answered. Hollis Vane
+          wants the pair's fate in his own hands. The room does not change. The lamps do. Every
+          choice is a real roll."
+```
+
+Characters, in this array order (the door card reads them in this order):
+- `ada` — "Ada Quill", threadId `ada-log`.
+  Traits: `board-memory` / "Board Memory" / difficulty -2 / advantage false; `steady-hands` / "Steady Hands" / 0 / true; `night-fatigue` / "Night Fatigue" / 1 / false.
+- `emory` — "Emory Pike", threadId `emory-caller`.
+  Traits: `quick-ear` / "Quick Ear" / -2 / false; `soft-voice` / "Soft Voice" / 0 / true; `green-nerves` / "Green Nerves" / 1 / false.
+- `hollis` — "Hollis Vane", threadId `hollis-line`.
+  Traits: `wire-sense` / "Wire Sense" / -2 / false; `patient-hands` / "Patient Hands" / 0 / true; `bad-knee` / "Bad Knee" / 1 / false.
+
+Threads:
+- `ada-log` / characterId `ada` / label "the 1908 page that says wrong number"
+- `emory-caller` / `emory` / "the voice that knows his name"
+- `hollis-line` / `hollis` / "the trunk his father cut and never filed"
+
+## 3. Chapters
+
+Five, in this order, one room, hours of one night shift. Each chapter has exactly three choices, one
+per character, and every choice carries all four consequence keys: `success`, `failure`,
+`complication`, `bonus`. Some of the fields below are exact text you must use verbatim; where a field
+is not given, you write it.
+
+### 3.1 `nine-oclock-test` — "The Nine O'Clock Test"
+
+`setting` (verbatim, sentences joined with single spaces):
+"It is nine, and the window is black. The room holds the switchboard, the supervisor's desk under the
+window, and the test board on the back wall. Ada Quill is at the board, Emory Pike is on the near
+stool, and Hollis Vane is at the test board. A Vesper jack winks, and a voice on it says Emory Pike's
+name once. The 1908 page is in the drawer, and it already says wrong number. The card over the desk
+says the auditor is due at six."
+
+`objective` (verbatim): "The Vesper jack is down and a voice has said Emory's name. Decide whether that
+wink is logged as a wrong number, answered, or bridged to the test set."
+
+### 3.2 `long-distance-hour` — "The Long-Distance Hour"
+
+`setting` (verbatim): "It is past ten, and the window is black. Long-distance lamps are lit for an
+exchange with no office on the board. The card over the desk says the auditor is due at six. The room
+is the same room."
+
+`objective` (verbatim): "Long-distance is lighting an exchange with no office, and the voice is reading
+1908 addresses. Decide whether to time the ring and leave it, write the address, or hold the pair."
+
+### 3.3 `the-desk` — "The Supervisor's Desk"
+
+`setting` (verbatim): "It is the small hours, the window still black, not yet six. The card over the
+desk says the auditor is due at six. The 1908 log is in the drawer. The board is up, and the room is
+the same room."
+
+`objective` (verbatim): "The 1908 log is in the drawer and the auditor is due at six. Decide whether
+the page stands as written, whether Emory reads it for his name, or whether Hollis matches it to a
+cable."
+
+### 3.4 `the-test-board` — "The Test Board"
+
+`setting` (verbatim): "The window is black, and it is not yet six. The test board on the back wall is
+live. The card over the desk says the auditor is due at six. The room is the same room."
+
+`objective` (verbatim): "The page is on the desk. Prove where the pair goes — by the pole card, by
+asking the voice, or by walking the miles on the test set."
+
+### 3.5 `six-oclock` — "Six O'Clock"
+
+`setting` (verbatim): "The window is grey, and it is six. The auditor is on the stair. The Vesper jack
+is ringing. The card over the desk is still the card that named six. The room is the same room."
+
+`objective` (verbatim): "The auditor is on the stair and the Vesper jack is ringing. Decide whether the
+page is filed, the cord is plugged, or the pair is opened."
+
+## 4. The road graph (this is the graph — do not redesign it)
+
+The night advances on the spine `nine-oclock-test` → `long-distance-hour` → `the-desk` →
+`the-test-board` → `six-oclock` → ending. Edges go forward only; nothing points at its own chapter;
+no road out of the first four chapters may be an ending.
+
+For every choice in chapters 1, 2 and 3 (nine, long-distance, desk):
+- `success` → the next chapter on the spine
+- `bonus`  → the next chapter on the spine (same destination as success)
+- `failure` → the next chapter on the spine (same destination again; the cost is in the prose)
+- `complication` → the chapter AFTER the next one on the spine (one hour is lost). Its text must say
+  that the skipped hour went by.
+
+For every choice in `the-test-board` (chapter 4):
+- all four roads → `six-oclock`. This is the one place `complication.next === failure.next`, because
+  six is the only chapter ahead. Say why in a comment in the test.
+
+For every choice in `six-oclock` (chapter 5):
+- `success` and `bonus` → that choice's own ending
+- `failure` → a different ending
+- `complication` → the third ending
+The three destinations within a choice must be pairwise distinct where the four roads differ.
+
+Exact final-chapter endings:
+- `ada-file-the-page`: success and bonus → `end-record`; failure → `end-answered`; complication → `end-dead-line`.
+- `emory-plug-the-cord`: success and bonus → `end-answered`; failure → `end-dead-line`; complication → `end-record`.
+- `hollis-open-the-pair`: success and bonus → `end-dead-line`; failure → `end-record`; complication → `end-answered`.
+
+`resolves` is `[]` on every consequence. Each ending's `resolves` is `["ada-log","emory-caller","hollis-line"]`.
+
+Because chapters 2–5 each collect three arrivals (the three choices of the chapter before), their
+settings above are deliberately world-and-hour only: they may not claim a cord down, a page out of the
+drawer, a pair clipped, an address written, or who touched the nine o'clock jack. Any such fact lives
+in the consequence text of the road that established it. Do not edit a setting to mention one.
+
+## 5. Choices
+
+One choice per character per chapter, in the chapter order below. The die, tier, dc, tags and the
+faces are fixed: they were computed against `dice.js` tiers and traits and they are what the suite
+asserts. `eff` is `effectiveDc(base, traitModifier)`.
+
+Chapter 1 `nine-oclock-test`
+1. `ada-log-the-drop` — label "Log the wink as a wrong number and finish the test"; actor `ada`; die `d20`, tier `hard`, tags `["board-memory"]` (eff 12).
+2. `emory-answer-the-wink` — "Answer the jack that said your name"; `emory`; `d20`, `medium`, tags `["quick-ear"]` (eff 9).
+3. `hollis-bridge-the-jack` — "Bridge the Vesper jack to the test set"; `hollis`; `2d6`, numeric `dc` 9 (no tier), tags `["wire-sense"]` (eff 7).
+
+Chapter 2 `long-distance-hour`
+4. `ada-time-the-ring` — "Time the ring and leave the cord down"; `ada`; `d20`, `easy`, tags `["night-fatigue"]` (eff 9).
+5. `emory-write-the-address` — "Write the address the voice is reading"; `emory`; `d20`, `hard`, tags `["soft-voice"]` (advantage, eff 14).
+6. `hollis-hold-the-pair` — "Hold the pair on the test set and listen for the open"; `hollis`; `d10`, numeric `dc` 6 (no tier), tags `["patient-hands"]` (advantage, eff 6).
+
+Chapter 3 `the-desk`
+7. `ada-open-the-drawer` — "Open the drawer and leave the 1908 page as it stands"; `ada`; `d20`, `medium`, tags `["steady-hands"]` (advantage, eff 11).
+8. `emory-read-his-name` — "Read the page for your family's name"; `emory`; `d20`, `easy`, tags `["green-nerves"]` (eff 9).
+9. `hollis-match-the-cable` — "Match the page's cable code to the rack"; `hollis`; `d20`, `medium`, tags `["bad-knee"]` (eff 12).
+
+Chapter 4 `the-test-board`
+10. `ada-count-the-poles` — "Count the poles on the old card out to the sixth mile"; `ada`; `d20`, `veryHard`, tags `["board-memory"]` (eff 14).
+11. `emory-ask-the-voice` — "Ask the voice what mile it is standing on"; `emory`; `d20`, `medium`, tags `["quick-ear"]` (eff 9).
+12. `hollis-walk-the-miles` — "Step the miles off on the test set, one ohm at a time"; `hollis`; `d20`, `easy`, tags `["patient-hands"]` (advantage, eff 8).
+
+Chapter 5 `six-oclock`
+13. `ada-file-the-page` — "Read the auditor the 1908 line: wrong number"; `ada`; `d20`, `hard`, tags `["steady-hands"]` (advantage, eff 14).
+14. `emory-plug-the-cord` — "Plug the ringing jack and let the call through"; `emory`; `d20`, `medium`, tags `["soft-voice"]` (advantage, eff 11).
+15. `hollis-open-the-pair` — "Open the pair at the test board and leave it open"; `hollis`; `d20`, `hard`, tags `["wire-sense"]` (eff 12).
+
+Actor spread is exactly 5/5/5 and every one of the nine traits is the tag of at least one roll. Do not
+add a choice, a trait, or a roll.
+
+## 6. Consequence text — the rules you write under
+
+Each road's `text` is 2–4 sentences of period-true 1927 exchange work: cords, drops, jacks, the test
+set, the supervisor's log, the switchboard's heat. Specific, concrete, no summary language.
+
+- Success: the action works, and the result is what that road establishes. Since failure shares the
+  destination, a success text must not claim a fact the next chapter's setting would then depend on.
+- Failure: the action fails and costs something (a cord down, a page unread, a cost in minutes). The
+  night still advances. On chapters 1–3 the failure text must not say the shift ended.
+- Complication: the minimum face. Something worse than the failure: an hour is lost, and the road
+  skips to the chapter after next, so the text must say that the hour went by and what was missed.
+  Never the failure again.
+- Bonus: the maximum face. The same destination as success, a better result in the telling — it may
+  not establish anything the success road did not.
+- No road before `six-oclock` may put the Vesper jack out for good, take the 1908 log out of the
+  building, open the pair permanently, or send anyone out of the room. The room is the story.
+- Do not name a real telephone company or brand. The denylist the test asserts is
+  ["AT&T","American Telephone","Western Electric","Bell System","Ma Bell","Stromberg","Kellogg",
+   "Automatic Electric"] — absent from the JSON and from the bundle. Do not use "Bell" as a company
+   name either (a bell on a set is fine).
+
+## 7. Endings — text is pinned
+
+Three endings, each `resolves` all three threads. Each `text` must contain these sentences in this
+order, may join them with at most two short connective sentences, and may add nothing that describes an
+action the player took. Name each character where the sentence names them.
+
+### `end-record` — "Filed Under Wrong Number"
+1. "The window is grey, and it is six."
+2. "The auditor is on the stair."
+3. "The Vesper jack is dark, and the morning's line for it is the one already on the 1908 page: wrong number."
+4. "Ada Quill is at the board, and that page is what the morning keeps."
+5. "Emory Pike is in the room, and the town that burned has no circuit up."
+6. "Hollis Vane is at the test board, the pair is still in the cable, and his father's missing order is still missing."
+
+### `end-answered` — "The Call Is Answered"
+1. "The window is grey, and it is six."
+2. "The auditor is on the stair."
+3. "A cord is seated in the Vesper jack, and the lamp over it is steady."
+4. "Ada Quill is at the board, and the 1908 page is not the line the morning will keep."
+5. "Emory Pike is in the room, and Vesper is on a live circuit out of this board."
+6. "Hollis Vane is at the test board, the pair is intact, and the order his father never filed is still unfiled."
+
+### `end-dead-line` — "Dead Line"
+1. "The window is grey, and it is six."
+2. "The auditor is on the stair."
+3. "The Vesper lamp is dark, and it does not come back."
+4. "Ada Quill is at the board, the 1908 page is still in the room, and the page is not what settled the trunk."
+5. "Emory Pike is in the room, and no voice from Vesper is on a cord."
+6. "Hollis Vane is at the test board, and the copper toward the burned town is open."
+
+Every road that lands on an ending must be consistent with that ending's sentences: a road whose text
+seats the cord may only land on `end-answered`; a road that leaves the lamp dark may only land on
+`end-dead-line`; a road that leaves the old line as the morning's line only on `end-record`.
+
+## 8. `tests/wrong-numbers.test.js`
+
+Node-only, zero-dependency, modelled on `tests/nickel-coast.test.js`: `MERLIN_HEAD`-aware paths, a
+local `assert(cond, msg)` that counts failures, and it must NOT exit early when the arc is missing —
+with `MERLIN_HEAD` pointing at a tree without this arc, every assertion below must run and fail BY
+NAME, and the file must still print its `FAILED (n)` line.
+
+Assertions, each as its own `assert` with the message quoted exactly here:
+
+Files and validation
+- `arcs/wrong-numbers.json exists`
+- `arcs/wrong-numbers.js exists`
+- `validateArc ok`
+- `validateArc errors length 0`
+- `id wrong-numbers`
+- `title Wrong Numbers`
+- `five chapters`
+- `three endings`
+- `three characters`
+- `three threads`
+
+Threads
+- `ending <id> resolves <threadId>` for each of the 3 endings × 3 threads (`ada-log`, `emory-caller`, `hollis-line`).
+
+Structure
+- `chapter <id> has 2-4 choices` for each chapter id
+- `one choice per actor in <chapter id>` for each chapter
+- `exactly fifteen choices`
+- `success text present for <choice id>` and `failure text present for <choice id>` for all fifteen
+- `complication text present for <choice id>` and `bonus text present for <choice id>` for all fifteen
+- `no road out of <chapter id> ends the run` for `nine-oclock-test`, `long-distance-hour`, `the-desk`, `the-test-board`
+- `only six-oclock may next an ending` — every road whose `next` is an ending comes from `six-oclock`
+- `no road targets its own chapter` for all fifteen
+- `no road steps backward` — every chapter `next` appears later in the chapter order than the choice's own chapter
+- `no road skips more than one chapter` — every chapter `next` is at most two positions ahead
+- `bonus shares the success destination for <choice id>` for all fifteen
+- `complication next differs from failure next for <choice id>` for the twelve choices in chapters 1–5 except the three `the-test-board` choices
+- `<choice id> sends all four roads to six-oclock` for `ada-count-the-poles`, `emory-ask-the-voice`, `hollis-walk-the-miles`
+- `six-oclock choices use three distinct endings`
+- `actor spread 5/5/5`
+- `trait <id> tags a roll` for each of the nine trait ids
+
+Bundle and registry
+- `fresh bundle writes`
+- `fresh bundle matches committed wrong-numbers.js` — rebuild with `Build.bundleFromFile` to a temp path, byte-compare, unlink
+- `bundle on map`
+- `require of the bundle sets OronathArcBundles["wrong-numbers"] and OronathArcBundle.id wrong-numbers`
+- `Stories.get cast for wrong-numbers is Ada Quill, Emory Pike, Hollis Vane`
+- `Stories.get chapterCount is 5`
+
+Denylist
+- `denylist absent <term>` for `AT&T`, `American Telephone`, `Western Electric`, `Bell System`, `Ma Bell`, `Stromberg`, `Kellogg`, `Automatic Electric`, tested case-insensitively against the arc JSON plus the generated bundle.
+
+Engine walk — every one of the fifteen choices, driven through the shipped `Loop` + `Dice.sequence`:
+- `success of <choice id> reaches <declared next>`
+- `failure of <choice id> reaches <declared next>`
+- `complication of <choice id> reaches <declared next>`
+- `bonus of <choice id> reaches <declared next>`
+Faces: d20 plain rolls use 15 for success and 2 for failure (every effective DC here is strictly between them); the die's minimum face for complication (1 on d20 and d10) and maximum for bonus (20 on d20, face 0 on d10 because `dice.js` draws d10 as `int(0,9)` and maps 0 to 10); 2d6 uses `[4,4]` success, `[2,2]` failure, `[1,1]` complication, `[6,6]` bonus; an advantage check passes two faces per die (e.g. `[15,15]`, `[2,2]`, `[1,1]`, `[20,20]`; on the d10 `[7,7]`, `[3,3]`, `[1,1]`, `[0,0]`). Never pass a d10 face of 10 — it is outside the drawn range and `Dice.sequence` throws.
+- `ending end-record reached`, `ending end-answered reached`, `ending end-dead-line reached` — each reached by walking a real spine (chapter 1 success, chapter 2 success, chapter 3 success, chapter 4 success, then the final choice that leads to it).
+
+The walk may set the run's `nodeId`/`phase` to reach a chapter directly for the per-choice checks (the
+same technique `tests/nickel-coast.test.js` uses), but the three ending assertions must walk a real
+chain from `nine-oclock-test`.
+
+## 9. `tests/front-door.test.js`
+
+- Require `arcs/wrong-numbers.js` alongside the other bundles.
+- `door has 3 rows` becomes `door has 4 rows`.
+- Keep `door[0] id cinder-mile`, `door[1] id pale-hand`, `door[2] id nickel-coast`, `door[2] playable`, `door[2] title The Nickel Coast`.
+- Add `door[3] id wrong-numbers`, `door[3] playable`, `door[3] title Wrong Numbers`.
+- `no awaiting row remains on the door` moves from `door[2]` to `door[3]`.
+- `wrong-numbers` joins the `doorIds` map.
+- Keep `last-signal is registered` and `last-signal is registered and not a door row`.
+- No other assertion in that file changes.
+
+## 10. Wiring and docs
+
+- `stories.js`: `DOOR` becomes `[ { id: "cinder-mile" }, { id: "pale-hand" }, { id: "nickel-coast" }, { id: "wrong-numbers" } ]`.
+- `index.html`: add the script tag as in section 1; update the meta description sentence that names three stories so it names Cinder Mile, The Pale Hand, The Nickel Coast and Wrong Numbers.
+- `oronath.html`: same tag, same meta update.
+- `README.md`: the "Play a story" sentence names four stories; the bundle list gains `arcs/wrong-numbers.js`; the suite line gains `&& node tests/wrong-numbers.test.js` at the end; the keyless rebuild block gains `node tools/build-arc.js --from arcs/wrong-numbers.json --out arcs/wrong-numbers.js`.
+- `ROADMAP.md`:
+  - In the v2.2 paragraph, replace "The fourth slot is **Wrong Numbers** (2.21), not started." with "The fourth slot is **Wrong Numbers** (2.21), built and held for the 2026-10-24 window."
+  - Row 2.21: status `✅`, and its deliverables cell becomes: `` `arcs/wrong-numbers.json` + keyless `arcs/wrong-numbers.js`; five chapters, fifteen choices, three endings; Ada Quill / Emory Pike / Hollis Vane; threads `ada-log`, `emory-caller`, `hollis-line`; `validateArc` clean; every road out of the first four chapters stays in the night and the night advances on every roll; `tests/wrong-numbers.test.js` proved to bite by name against the pre-pass tree; the door carries the fourth card ``.
+  - First changelog bullet, verbatim: "**2026-10-18** — Pass 20 built and held: the fourth story is written. `arcs/wrong-numbers.json` and its keyless bundle — five chapters, fifteen choices, three endings, Ada Quill / Emory Pike / Hollis Vane — validate clean, the night advances on every roll, the door carries a fourth card, and `tests/wrong-numbers.test.js` was proved to bite against the pre-pass tree. Nothing is pushed: the one-push-per-week gate puts this in the 2026-10-24 window with the roadmap correction."
+- `roadmap.js`: `{ id: "2.21", name: "Fourth story: Wrong Numbers", status: "done" }`. No other row changes; v2.2 stays `"in progress"` because 2.25 is not started. Then `node --check roadmap.js` and confirm it prints nothing.
+
+## 11. Commands you must run, and what must happen
+
+Order:
+1. Write `arcs/wrong-numbers.json`.
+2. `node tools/build-arc.js --from arcs/wrong-numbers.json --out arcs/wrong-numbers.js`
+3. Write `tests/wrong-numbers.test.js`; edit `tests/front-door.test.js`.
+4. Apply section 10.
+5. `node tests/wrong-numbers.test.js` → prints `wrong-numbers ok`, exit 0.
+6. `node tests/front-door.test.js` → prints `front-door ok`, exit 0.
+7. Bite proof against the pre-pass tree:
+   ```
+   TMP=$(mktemp -d); git archive HEAD | tar -x -C "$TMP"
+   MERLIN_HEAD="$TMP" node tests/wrong-numbers.test.js
+   MERLIN_HEAD="$TMP" node tests/front-door.test.js
+   ```
+   The first must fail by name on `five chapters`, `exactly fifteen choices`, `no road out of nine-oclock-test ends the run`, `bonus shares the success destination for ada-log-the-drop`, `success of ada-log-the-drop reaches long-distance-hour`, and `ending end-record reached`, and must still print a `FAILED (n)` line. The second must fail on `door has 4 rows` and `door[3] id wrong-numbers`. If either passes, stop and report it — do not weaken an assertion to make it pass.
+8. Every other suite, one at a time, each printing its own ok line: `arc`, `build-arc`, `characters`, `cinder-mile`, `dice`, `engine`, `front-door`, `last-signal`, `loop`, `nickel-coast`, `oronath-ui`, `pale-hand`, `persist`, `stories`, `wrong-numbers`.
+9. `node --check roadmap.js`.
+10. `git status --short` — report it, and confirm nothing outside section 1 changed.
+
+## 12. Flat prohibitions
+
+- No `package.json`, dependency, build step, ES module, network request, image asset, new storage key, or engine change.
+- Do not edit any file outside section 1's list. Do not delete, rename or migrate a legacy arc, save, or page.
+- Do not hand-edit `arcs/wrong-numbers.js`.
+- Do not weaken or delete an existing assertion anywhere; the only existing test that changes is `tests/front-door.test.js`, and only as section 9 says.
+- Do not git add, commit, push, or open a PR. Do not touch `.brief-*`, `.qa/`, `ROADMAP.md` rows other than 2.21, or anything under `.git`.
+- Report honestly what failed. A green report with an unrun command is worse than a red report.

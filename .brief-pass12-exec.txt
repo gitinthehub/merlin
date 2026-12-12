@@ -1,0 +1,42 @@
+IMPLEMENT NOW. Your final message is the report. Do not reply with a plan, an outline,
+an acknowledgement, or a request for approval. Do not ask me to confirm anything.
+
+Read the plan at `.brief-pass12-plan-out.md` in this workspace. It is the full, final
+plan for this pass, already reviewed. Implement it exactly as written.
+
+STOP AT WORKING-TREE CHANGES. Do NOT run `git commit`, `git push`, `git add`,
+`git stash`, or `git checkout`. Do not create or modify any file outside `engine.js`
+and `tests/engine.test.js`. Do not touch `ROADMAP.md` or `roadmap.js` — this pass is
+not a roadmap milestone, and both must stay byte-identical.
+
+Output contract: your final message must begin with the literal line
+
+FIX REPORT — MERLIN PASS 12
+
+Then report, in this order: (1) the exact `git diff --stat` output for the change,
+(2) the exact output of each of these eight commands, verbatim, one per line:
+
+  node tests/engine.test.js
+  node tests/persist.test.js
+  node tests/loop.test.js
+  node tests/dice.test.js
+  node tests/arc.test.js
+  node tests/characters.test.js
+  node tests/build-arc.test.js
+  node tests/last-signal.test.js
+
+(3) the output of
+
+  git diff --stat HEAD -- data.js ui.js index.html style.css README.md ROADMAP.md roadmap.js roadmap.html dice.js arc.js characters.js loop.js persist.js sample-arc.js dice-view.js oronath-ui.js oronath.html oronath.css tools arcs images .oronath-arc-spec.md tests/persist.test.js tests/loop.test.js tests/dice.test.js tests/arc.test.js tests/characters.test.js tests/build-arc.test.js tests/last-signal.test.js
+
+which must be empty, and (4) anything you could not do and why.
+
+Constraints that do not change: static site, no `package.json`, no build step, no ES
+modules, no new dependency, `file://` must keep working. v1 behaviour must not regress.
+No key or secret may be committed or placed in client code. Reduced-motion stays
+honoured for any new animation (this pass adds none).
+
+If the plan turns out to be wrong about something in the live code, implement the
+rest, say so explicitly in the report, and do not manufacture a change to justify
+it. Finding nothing to change is a valid result only if you can show it; do not
+invent work.
