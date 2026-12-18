@@ -1,0 +1,685 @@
+{
+ "id": "book-signing",
+ "title": "The Signed Copy",
+ "version": 1,
+ "blurb": "Nate's mother reads two chapters of her memoir to the whole crew on a Monday morning, and Nate is three blanks long in it.",
+ "pitch": "Nate bought his parents' company and pays eleven people by the hour. His mother wrote a memoir with a chatbot and self-published it, and she takes the Monday meeting for two chapters. She needs forty signed copies sold by Friday for number one in her category, the book calls Walt a decorated Navy veteran, and it calls Nate [SON'S NAME] three times. The morning is paid for either way.",
+ "characters": [
+  {
+   "id": "nate",
+   "name": "Nate",
+   "threadId": "nate-the-blank",
+   "traits": [
+    {
+     "id": "hourly-cost",
+     "label": "Hourly Cost",
+     "difficulty": -2,
+     "advantage": false
+    },
+    {
+     "id": "level-voice",
+     "label": "Level Voice",
+     "difficulty": 0,
+     "advantage": true
+    },
+    {
+     "id": "family-name",
+     "label": "Family Name",
+     "difficulty": 1,
+     "advantage": false
+    }
+   ]
+  },
+  {
+   "id": "lisa",
+   "name": "Lisa",
+   "threadId": "lisa-forty-copies",
+   "traits": [
+    {
+     "id": "tote-bag",
+     "label": "The Tote Bag",
+     "difficulty": -2,
+     "advantage": false
+    },
+    {
+     "id": "gold-pen",
+     "label": "The Gold Pen",
+     "difficulty": 0,
+     "advantage": true
+    },
+    {
+     "id": "forty-copies",
+     "label": "Forty Copies",
+     "difficulty": 1,
+     "advantage": false
+    }
+   ]
+  },
+  {
+   "id": "walt",
+   "name": "Walt",
+   "threadId": "walt-the-service-record",
+   "traits": [
+    {
+     "id": "old-hand",
+     "label": "Old Hand",
+     "difficulty": -2,
+     "advantage": false
+    },
+    {
+     "id": "podium",
+     "label": "The Church Podium",
+     "difficulty": 0,
+     "advantage": true
+    },
+    {
+     "id": "navy-story",
+     "label": "The Navy Story",
+     "difficulty": 1,
+     "advantage": false
+    }
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "nate-the-blank",
+   "characterId": "nate",
+   "label": "the three blanks on page 31 where his name should be"
+  },
+  {
+   "id": "lisa-forty-copies",
+   "characterId": "lisa",
+   "label": "the forty signed copies she has to sell by Friday"
+  },
+  {
+   "id": "walt-the-service-record",
+   "characterId": "walt",
+   "label": "the Navy record the book invented for him and the supply closet he can lease out"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "the-monday-meeting",
+   "title": "The Monday Meeting",
+   "setting": "Monday morning starts with the buckets down in the middle of the floor and the crew sitting on them. A dentist, a bank and a church are booked for today. Nate has today's three jobs up on the slides. The church podium is at the front, and Walt set it out himself and is sitting at the back of the room. Lisa's tote bag is on the table with the gold pen on it, and a box of books sits by her chair. She needs forty signed copies sold by Friday. Walt owns the building, the loading dock at the back is open, and the supply closet at the back of the shop is closed.",
+   "objective": "Lisa has the gold pen on the table and Walt has the podium set up at the front of the room. Decide whether the morning is a meeting about the three jobs, a reading, or a few minutes off the clock.",
+   "choices": [
+    {
+     "id": "nate-read-the-three-jobs-out-loud",
+     "label": "Read the three jobs off the screen first",
+     "actor": "nate",
+     "roll": {
+      "die": "d20",
+      "tier": "easy",
+      "tags": [
+       "hourly-cost"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You read today's three jobs off the screen, one after the other, and then you say the number on the index card out loud, eleven people at an hourly rate. The room goes quiet for a second. Lisa opens the tote bag and starts taking books out of it. Walt moves the podium aside, and she reads the first line of chapter one.",
+       "next": "the-first-chapter",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You read the three jobs off the screen and lose the order of them, so you say the church twice and skip the bank, and the dentist calls and the bank calls and you do not answer either of them. Lisa takes a stack of books out of the tote bag. Walt clears a space at the podium. She starts reading.",
+       "next": "the-first-chapter",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You get the three jobs out and then the index card is in your hand and you cannot say the number on it in front of the crew, so the card goes back in your pocket. Lisa reads to the end of the first chapter. By the time she starts the second the room has stopped pretending to look at the board.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You read today's three jobs and then you say the number on the index card out loud, and you say what the morning would have made, and Lisa waits with the book closed the whole time. Then she takes the podium and reads the first line of chapter one. Nobody moves.",
+       "next": "the-first-chapter",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "lisa-ask-for-the-podium",
+     "label": "Ask for the podium and for a few minutes",
+     "actor": "lisa",
+     "roll": {
+      "die": "d20",
+      "tier": "easy",
+      "tags": [
+       "tote-bag"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You ask for the podium and you say the story has to be told once, in one room, by the person who lived it. Walt sets the podium out and you set your books on it. You open to the first page and read the title out loud: Certainly! Here is a heartfelt and engaging first chapter for your memoir. Nobody knows what to do with that, so nobody moves.",
+       "next": "the-first-chapter",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You ask for the podium and you stand up and you sit back down. You take the tote bag to the back of the room and read from it there, where the back of the room cannot hear you. Then you start over at the podium, slower.",
+       "next": "the-first-chapter",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You ask for the podium and Walt sets it out, and the hem of your cardigan catches on the corner of it, and you read the title twice before you get to the first line. The crew looks at the floor by the second paragraph. You keep reading to the end of the first chapter and into the second.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You ask for the podium and you say the number out loud, forty signed copies by Friday, and then you say the number is for the room and not for you. The crew puts the phones away. You set the books on the podium and read the title of chapter one, and the crew listens to the title.",
+       "next": "the-first-chapter",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "walt-stand-up-in-the-back",
+     "label": "Stand up in the back and give the room a few minutes",
+     "actor": "walt",
+     "roll": {
+      "die": "d20",
+      "tier": "medium",
+      "tags": [
+       "old-hand"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You stand up in the back and you say the room can have a few minutes, and you say nobody has to pretend to like it. Then you say the box of books is your wife's and not to move them, and you sit down. Lisa takes the podium and starts reading.",
+       "next": "the-first-chapter",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You stand up in the back to say something about the reading. What comes out is about the podium, which came from the church. You sit down again and the room waits. Lisa takes the podium and starts reading.",
+       "next": "the-first-chapter",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You stand up in the back and give the room a few minutes. Then you cannot remember what you were going to say after that, so you sit down in the middle of it. Lisa reads the first chapter without stopping and goes into the second.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You stand up in the back and you say the room can have a few minutes and the books in the box are not the crew's to look at. Then you say your wife's chapter about you is better than the one you would tell, and you are going with hers. Lisa takes the podium and starts reading.",
+       "next": "the-first-chapter",
+       "resolves": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-first-chapter",
+   "title": "The First Chapter",
+   "setting": "Lisa has the book open and the crew is on the buckets with their knees up. Today's three jobs are up on the slides. A dentist, a bank and a church are booked for today, and nobody is at any of them. The podium is in the room, and the loading dock at the back is open.",
+   "objective": "She has the book open and the crew is on the buckets. Decide what the room does with the morning: let it run, read the themes out loud, or move the podium closer.",
+   "choices": [
+    {
+     "id": "nate-let-her-keep-reading",
+     "label": "Let her keep reading and keep the index card in your pocket",
+     "actor": "nate",
+     "roll": {
+      "die": "d20",
+      "tier": "medium",
+      "tags": [
+       "level-voice"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You keep the card in your pocket and you let her read. When she gets to the three-time state champion in the 400-meter hurdles, Walt says from the back that she never ran. Lisa says it is a memoir, Walt, and goes on into the second chapter.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You keep the card in your pocket and you let her read, and then you go out to the lot and look at the vans. When you come back in she has turned the page into the second chapter. The room is writing it down.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You keep the card in your pocket and you let her read, and then Gil puts his head in the door and says rain at two, and you walk out to the lot to hear it, and you look at the index card and cross out the number for a bigger one. When you come back in she has read the last line of the second chapter and put the book down, and you heard the part where the book makes your father a decorated Navy veteran, and he sits up straighter. The pen is on the podium and the box is open.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You keep the card in your pocket and you let her read. You point at today's three jobs on the slides in the order they are booked so the room can keep them in sight while she talks. Nobody takes their eyes off the board for the rest of the reading. By the end of the reading she has turned into the second chapter.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "lisa-read-the-key-themes",
+     "label": "Read the key themes out loud at the end of chapter one",
+     "actor": "lisa",
+     "roll": {
+      "die": "d20",
+      "tier": "medium",
+      "tags": [
+       "forty-copies"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You read the key themes out loud, small-town roots, family, resilience, and you read them the way you would read a list of things for sale. Isaac writes them down. You ask for the second chapter and the room gives you the second chapter.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You read the key themes out loud and you get through small-town roots before somebody coughs, and you stop, and you go back to the top of chapter one instead. The room settles in. You turn into the second chapter with them.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You read the key themes out loud and then your heel catches the box and a stack of the books comes out onto the floor in front of the podium, and the crew picks them up and reads the backs. By the time the floor is clear you have read the last line of the second chapter and put the book down, and the sentence that makes your husband a decorated Navy veteran is still in the room, and he sits up straighter. The pen is on the podium and the box is open.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You read the key themes out loud. You say they are the reasons anybody would want the book. Then you say the number, forty signed copies by Friday, and the room goes quiet. You go into the second chapter.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "walt-move-the-podium",
+     "label": "Move the podium to the middle of the floor",
+     "actor": "walt",
+     "roll": {
+      "die": "d20",
+      "tier": "easy",
+      "tags": [
+       "podium"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You move the podium into the middle of the floor and the back of the room can hear her now. Your cap comes off your knee. Lisa goes into the second chapter without stopping and the whole room hears it start at the same time.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You move the podium into the middle of the floor and it sits on the join in the floor, and her chair scrapes every time she leans forward. She reads the first chapter anyway and most of the room hears most of it. She turns into the second chapter.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You move the podium into the middle of the floor and the uneven floor catches the wheels, and it takes a while to get it back where it was. Lisa reads on. When she has read the last line of the second chapter she puts the book down and sets the pen on the podium, and nobody says a word about the part where the book has you in the Navy. The box is open when the podium is back where it belongs.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You move the podium into the middle of the floor and put the books on the floor around it, and you tell the room they are nineteen ninety-five dollars each and the money goes to the author. Then you sit down in the last row again. You let the room hear her go into the second chapter.",
+       "next": "the-navy-veteran",
+       "resolves": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-navy-veteran",
+   "title": "The Navy Veteran",
+   "setting": "Lisa has reached the second chapter, and the second chapter is about the man she married, and the paragraph in it says he was a decorated Navy veteran. The crew is still on the buckets. Today's three jobs are still up on the slides, and the loading dock at the back is open.",
+   "objective": "She has reached the second chapter and it is about the man she married. Decide whether to take the podium back, to let what the book says about him stand, or to stand up and correct it.",
+   "choices": [
+    {
+     "id": "nate-ask-walt-to-take-the-podium-back",
+     "label": "Ask your father to take the podium back",
+     "actor": "nate",
+     "roll": {
+      "die": "d20",
+      "tier": "hard",
+      "tags": [
+       "family-name"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You ask your father, in front of the room, to take the podium back, and he looks at Lisa, and Lisa says it is a memoir, Walt, and reads on standing up. The room hears every word of it. When she is done she puts the book down, sets the pen on the podium, and opens the box at the podium.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You ask your father to take the podium back and he says it is his wife's book and his wife's morning, and you hear the sentence before you decide to say it. Lisa reads on. When she is done she puts the book down, sets the pen on the podium, and opens the box at the podium.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You ask your father to take the podium back and he says not in front of the book, and then somebody in the back says it was in front of the book, and the room takes it up, and an hour of the morning goes by before the room is quiet again. By then the reading is over, the book is down, the gold pen is on the podium, and the box is open. Lisa has said the free ones were for the signing and the book is extra, and the crew has each taken a free copy out of the box, and the crew is still in the room. You have not taken one, because you are going to buy one when it is over, and nobody has bought one yet, and Lisa is still short of forty signed copies sold by Friday. The book still says your father was in the Navy, and the morning is paid for either way.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You ask your father to take the podium back, and he takes it back, and then he stands in the middle of the floor and tells the room what he actually said the first time, which was cash, mostly, and says the one in the book is better and he is going with hers. Lisa reads on and the room is on her side. When she is done she puts the book down, sets the pen on the podium, and opens the box.",
+       "next": "the-copy",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "lisa-let-the-navy-stand",
+     "label": "Let the Navy paragraph stand and keep reading",
+     "actor": "lisa",
+     "roll": {
+      "die": "d20",
+      "tier": "medium",
+      "tags": [
+       "forty-copies"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You let the Navy paragraph stand. You say the sentence about the state university out loud, and the room turns around to look at your husband, and your husband sits up straighter. You go on. When you are done you put the book down, set the pen on the podium, and open the box.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You let the Navy paragraph stand and you stumble over the word veteran, and Walt says from the back that he was never in the Navy, and you say it is a memoir, Walt, and the room waits for you to say something else. You read the rest of it. When you are done you put the book down, set the pen on the podium, and open the box.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You let the Navy paragraph stand and you add to it, you tell the room that the Navy part is the best part of the man, and the room likes it, and somebody asks what a copy costs, and you tell them. Somebody's phone is up on the speaker and Tasha is into it before the reading is over. The morning stops being a reading and starts being a sales floor, and an hour of it goes by like that. The reading is over now, the book is down, the gold pen is on the podium, and the box is open. You have said the free ones were for the signing and the book is extra, and you have handed the copies out one at a time, and the crew has each taken a free copy and is still in the room, and nobody has bought anything yet. Nate has not taken a copy and says he will buy one when it is over. You are still short of forty signed copies sold by Friday for number one in your category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You let the Navy paragraph stand and you say why you left it in, which is that it is the truth with the edges sanded off, and the room laughs, and Walt laughs with them. You read to the end. Then you put the book down, set the pen on the podium, and open the box at the podium.",
+       "next": "the-copy",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "walt-stand-up-and-say-it",
+     "label": "Stand up and say you were never in the Navy",
+     "actor": "walt",
+     "roll": {
+      "die": "d20",
+      "tier": "hard",
+      "tags": [
+       "navy-story"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You stand up and you say you were never in the Navy, and you say you would have been good at it, and the room is quiet, and Lisa says the version in the book is the one everybody would want, and you say it is not about wanting. Brendan hands you a tissue. You sit down and she reads on, and when she is done she puts the book down, sets the pen on the podium, and opens the box.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You stand up and you say you were never in the Navy and it comes out as a joke, and the room laughs, and Lisa says it is a memoir, Walt, and keeps reading. You sit down. When she is done she puts the book down, sets the pen on the podium, and opens the box at the podium.",
+       "next": "the-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You stand up and you say you were never in the Navy and your voice does not carry past the third row, and you say it again louder, and it does not carry any further, and Lisa says it is a memoir, Walt. The reading goes on without you, and an hour of the morning goes by with it. When it is over the book is down, the gold pen is on the podium, and the box is open. Lisa has said the free ones were for the signing and the book is extra, and she has handed the copies out one at a time, and the crew has each taken a free copy and is still in the room, and Russ is at the back with the cooler selling calzones to them. Nate has not taken a copy and says he will buy one when it is over. Nobody has bought a book yet, and Lisa is still short of forty signed copies sold by Friday. You still own the building, and the book still says you were in the Navy.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You stand up and you say you were never in the Navy, and then you say that you would have been good at it, and the room laughs, and you say you would have been good at it. Lisa reads on and the room has made up its mind about the book. When she is done she puts the book down, sets the pen on the podium, and opens the box.",
+       "next": "the-copy",
+       "resolves": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-copy",
+   "title": "The Copy",
+   "setting": "Lisa has finished the reading and the box of books is open with the gold pen on the podium. The crew is in the room and has not gone out to the jobs. Today's three jobs are still up on the slides, and the supply closet at the back of the shop is still closed.",
+   "objective": "The books are in the box and the gold pen is on the podium. Decide what you ask her, who wants a signed copy, and what space she sells out of.",
+   "choices": [
+    {
+     "id": "nate-ask-her-what-she-meant",
+     "label": "Ask her at the loading dock what she meant",
+     "actor": "nate",
+     "roll": {
+      "die": "d20",
+      "tier": "hard",
+      "tags": [
+       "family-name"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You get her out to the loading dock with the dock door open and you ask her what she meant, and she says she did not know what to say about you because everything else came easy, it was stuff that happened before, and you are still happening. She does not have an answer for that. Then she says the writing kept asking for more details and she did not have your birthday handy. You go back in. The crew takes a copy each out of the box and you do not take one, because you are going to buy one at the end.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You get her out to the loading dock and you ask her what she meant, and she says everything else came easy, and then the dock door bangs and she goes back in, and you stand out there with the door open. You come back in. The crew takes a copy each out of the box and you do not take one, because you are going to buy one at the end.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You get her out to the loading dock and you ask her what she meant, and she says she did not know what to say about you, and then she says the writing kept asking for more details and she did not have your birthday handy, and you laugh at the wrong part, and she laughs too, and neither of you finishes the sentence. You go back in. The crew takes a copy each out of the box and you do not take one, because you are going to buy one at the end.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You get her out to the loading dock and you ask her what she meant and you let her talk until she is done, and she says she did not know what to say about you because you are still happening, and you say that is the first true thing in the book. You go back in. The crew takes a copy each out of the box and you do not take one, because you are going to buy one at the end.",
+       "next": "the-signed-copy",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "lisa-ask-who-wants-them-signed",
+     "label": "Ask who wants a signed copy and open the box",
+     "actor": "lisa",
+     "roll": {
+      "die": "d20",
+      "tier": "hard",
+      "tags": [
+       "gold-pen"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You ask who wants a signed copy and the whole room says yes at the same time, and then you say the free ones were for the signing and the book is extra, and the room goes quiet in a different way. You set the pen on the podium and you tell them to take one each. They do, one at a time. Nate does not take one and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You ask who wants a signed copy and one person asks how much. The room goes quiet. You say the free ones were for the signing and the book is extra, and everybody takes one without looking at you. Nate does not take one and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You ask who wants a signed copy and somebody says the crew should get one each, and you say one each, and the room laughs at the question. Nate does not take one and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You ask who wants a signed copy and you say the pen is for whoever wants it and the money is for the person who wrote it. You set the pen on the podium in front of Nate, because he is the one who is going to buy one, and he says he will wait until it is over. The rest of them take one each.",
+       "next": "the-signed-copy",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "walt-offer-her-the-closet",
+     "actor": "walt",
+     "label": "Offer her the supply closet to sell out of",
+     "roll": {
+      "die": "d20",
+      "tier": "medium",
+      "tags": [
+       "old-hand"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "Lisa is handing the copies out one at a time and the room has gone quiet over the price. You tell her the supply closet at the back of the shop is hers if she can sell forty copies out of it by Friday, and she opens the door and looks at the floor of it. She says the box stays where it is until the three jobs are done. Nate does not take a copy and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "Lisa is handing the copies out one at a time and the room has gone quiet over the price. You tell her the supply closet at the back of the shop is hers if she can sell forty copies out of it by Friday, and she says the box stays where it is until the three jobs are done, and she does not look at the door. Nate does not take a copy and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "Lisa is handing the copies out one at a time and the room has gone quiet over the price. You tell her the supply closet at the back of the shop is hers if she can sell forty copies out of it by Friday, and she asks who is going to mind the door while the three jobs are running, and you do not have an answer for that. She says the box stays where it is until the three jobs are done. Nate does not take a copy and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "Lisa is handing the copies out one at a time and the room has gone quiet over the price. You tell her the supply closet at the back of the shop is hers if she can sell forty copies out of it by Friday, and you tell her it is hers until Friday, and she opens the door and looks at it. She says the box stays where it is until the three jobs are done. Nate does not take a copy and says he will buy one when it is over.",
+       "next": "the-signed-copy",
+       "resolves": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-signed-copy",
+   "title": "The Signed Copy",
+   "setting": "The reading is over. The crew is still in the room. Nate has not taken a copy. He says he will buy one when it is over. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy.",
+   "objective": "The box is open and the gold pen is on the podium. Decide what happens with the signature, with the books, and with the phone call.",
+   "choices": [
+    {
+     "id": "nate-ask-her-to-write-your-name",
+     "label": "Buy a copy and ask her to write your name in",
+     "actor": "nate",
+     "roll": {
+      "die": "d20",
+      "tier": "veryHard",
+      "tags": [
+       "level-voice"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "You put nineteen ninety-five dollars on the podium and take a copy out of the box, and you open it to page 31. There are three blanks in the text with the words son's name in brackets, three times, and you hand the book to your mother and you ask her to write your own name in it. She writes your name over all three blanks, small and careful, and on the inside cover she writes, To my son, son's name, and she laughs at herself when she does it, and so do you. Nate is the only one who has paid for a copy. The morning is paid for either way. Your copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-the-signed-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "You put nineteen ninety-five dollars on the podium and take a copy out of the box, and you open it to page 31. There are three blanks in the text with the words son's name in brackets, three times, and you hand the book to your mother and ask her to write your own name in it, and she says she will sign it when there is a line to sign, and puts the gold pen back down on the podium. Your copy stays open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Your copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-nobody's-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "You put nineteen ninety-five dollars on the podium and take a copy out of the box, and you open it to page 31, and you are about to say something about it when the phone goes, and it is the bank calling about the windows, and you take it out to the dock door to talk. When you come back in the crew has gone and nobody signed a single copy. Your copy is open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Your copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-nothing-signed",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "You put nineteen ninety-five dollars on the podium and take a copy out of the box, and you open it to page 31, and you read the page out loud in the shop so the room hears what your mother's book says about you. Then you hand her the book and the gold pen and she writes your name over all three blanks, and on the inside cover she writes, To my son, son's name, and she laughs at herself when she does it, and so do you. Nate is the only one who has paid for a copy. The morning is paid for either way. Your copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-the-signed-copy",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "lisa-sign-the-books",
+     "label": "Sign the books and send the crew out with them",
+     "actor": "lisa",
+     "roll": {
+      "die": "d20",
+      "tier": "veryHard",
+      "tags": [
+       "gold-pen"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start, and it is open to page 31 with three blanks in it. You sign the copies the crew took, one at a time, and when you get to his he says he will take it as it is, so his copy stays open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-nobody's-copy",
+       "resolves": []
+      },
+      "failure": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start. You get to the first copy and the gold pen will not write, and you say the pen is dead, and you put it down on the podium, and not one copy has been signed. Nate's copy is open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-nothing-signed",
+       "resolves": []
+      },
+      "complication": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start, and it is open to page 31 with three blanks in it. You sign the copies the crew took, one at a time, and then the pen dies in your hand on the third one, and you go looking for another pen, and Nate hands you his own copy and asks for his name in it, and you write his name over all three blanks on page 31, and on the inside cover you write, To my son, son's name, and you laugh at yourself when you do it, and Nate laughs with you. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-the-signed-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start, and it is open to page 31 with three blanks in it. You sign the copies the crew took, one at a time, and you say the free ones were for the signing and the book is extra, and then you say the price again for anybody who did not catch it. His copy is the last one and it stays open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room.",
+       "next": "end-nobody's-copy",
+       "resolves": []
+      }
+     }
+    },
+    {
+     "id": "walt-call-the-bank",
+     "label": "Call the bank from the lot about the Navy",
+     "actor": "walt",
+     "roll": {
+      "die": "d20",
+      "tier": "veryHard",
+      "tags": [
+       "navy-story"
+      ]
+     },
+     "consequences": {
+      "success": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start. You step out to the lot and you call the bank, and the manager picks up, and you tell her what your wife's book says about you, the Navy and the state university, and you say the line, when I was in the Navy, and she laughs. She says that is nice, and she asks when the crew is coming to her windows, and she does not buy a copy. You walk back in with the lot behind you. The crew has gone and nobody signed a single copy, and Nate's copy is open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. You still own the building, and the book still says you were in the Navy. The box of books is still in the room.",
+       "next": "end-nothing-signed",
+       "resolves": []
+      },
+      "failure": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start. You step out to the lot and you call the bank, and the manager picks up, and you tell her what your wife's book says about you, the Navy and the state university, and you say the line, when I was in the Navy, and she laughs, and she asks when the crew is coming to her windows, and she does not buy a copy. You walk back in, and Nate hands her the copy and the gold pen, and Lisa writes his name over all three blanks on page 31, and on the inside cover she writes, To my son, son's name, and she laughs at herself when she does it, and Nate laughs too. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. You still own the building, and the book still says you were in the Navy. The box of books is still in the room.",
+       "next": "end-the-signed-copy",
+       "resolves": []
+      },
+      "complication": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start. You step out to the lot and the dock door is in your way and you have to hold it while you talk, and by the time you get back in Lisa is signing the copies the crew took, one at a time, and Nate's copy is open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. You still own the building, and the book still says you were in the Navy. The box of books is still in the room.",
+       "next": "end-nobody's-copy",
+       "resolves": []
+      },
+      "bonus": {
+       "text": "Nate puts nineteen ninety-five dollars on the podium and takes a copy out of the box before you start. You step out to the lot and you call the bank, and the manager picks up, and you tell her what your wife's book says about you, the Navy and the state university, and you say the line, when I was in the Navy, and she laughs. You walk back in and tell Lisa the manager laughed at the Navy part, and the manager wants to know when the crew is coming to her windows, and she does not buy a copy. The crew has gone and nobody signed a single copy, and Nate's copy is open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Nate's copy cost nineteen ninety-five dollars. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. You still own the building, and the book still says you were in the Navy. The box of books is still in the room.",
+       "next": "end-nothing-signed",
+       "resolves": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "end-the-signed-copy",
+   "title": "The Signed Copy",
+   "resolves": [
+    "nate-the-blank",
+    "lisa-forty-copies",
+    "walt-the-service-record"
+   ],
+   "text": "Nate's copy cost nineteen ninety-five dollars. On page 31 Lisa has written Nate's name over all three blanks, and on the inside cover she wrote, To my son, son's name. She laughed at herself when she did it. Nate is the only one who has paid for a copy. The morning is paid for either way. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room."
+  },
+  {
+   "id": "end-nobody's-copy",
+   "title": "Nobody's Copy",
+   "resolves": [
+    "nate-the-blank",
+    "lisa-forty-copies",
+    "walt-the-service-record"
+   ],
+   "text": "Nate's copy cost nineteen ninety-five dollars. Nate's copy is open to page 31 with three blanks in it and no name in any of them. Nate is the only one who has paid for a copy. The morning is paid for either way. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room."
+  },
+  {
+   "id": "end-nothing-signed",
+   "title": "Nothing Signed",
+   "resolves": [
+    "nate-the-blank",
+    "lisa-forty-copies",
+    "walt-the-service-record"
+   ],
+   "text": "Nate's copy cost nineteen ninety-five dollars. Nate's copy is open to page 31 with three blanks in it and no name in any of them, and not one copy has been signed. Nate is the only one who has paid for a copy. The morning is paid for either way. Lisa is still short of forty signed copies sold by Friday for number one in her category, Ohio Memoir, Window Cleaning. Walt still owns the building, and the book still says he was in the Navy. The box of books is still in the room."
+  }
+ ]
+}

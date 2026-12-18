@@ -170,6 +170,7 @@ Five endings — The Hand Turns, The Hand Falls, The Hand Vanishes, The Courier'
 | 2.23 | **Rewrite tests and proof** | `tests/cinder-mile.test.js` rewritten to the new graph (six endings, fifteen choices, actor spread 5/5/5, every trait rolled, the relay walk, the repainted-lie walk, the cold-solder complication), with the new assertions proved to bite by name against the pre-pass tree | S | 2.22 | ✅ |
 | 2.24 | **Ending prose obeys the route-independence rule** | Found by an independent review of the pass-17 commit, which also confirmed the routing invariant at 76/76 (nineteen choices × four faces) by running the engine: every ending is reachable by 6,152 distinct route chains, so an ending may only state what is true of the world and of all three characters, never an action the player took. `arcs/nickel-coast.json`'s three endings rewritten to that rule, plus the `room-eleven` objective now naming the decision its three choices actually offer | S | 2.18 | ✅ |
 | 2.25 | **MERLIN bot QA of the shipped build** | Owner's call, 2026-10-16: the bot review of the live build is deferred into the 2026-10-24 window and runs first in it, so its findings inform that batch instead of trailing it. Artifact under review: deploy `6ad1960c` — the Cinder Mile rewrite, The Nickel Coast, the ending-prose rule, and the save-hash fix | S | 2.24 | ⬜ not started |
+| 2.26 | **We Do Windows arcs** | Three arcs adapted from the We Do Windows script ship in the game: `we-do-windows` (the pilot's own story), `book-signing` and `oil-change`; five chapters, fifteen choices, three endings each; `validateArc` clean; the final chapter sends each actor's choice to a different ending, so the character the player picks decides the fate; a test file per arc, proved to bite by name against the pre-pass tree; the door carries all three cards; `ROADMAP.md` and `roadmap.js` carry the same row | M | 2.24 | ✅ |
 
 ---
 
@@ -184,6 +185,8 @@ Five endings — The Hand Turns, The Hand Falls, The Hand Vanishes, The Courier'
 ---
 
 ## Changelog
+
+- **2026-12-18** — Pass 21: three arcs adapted from the We Do Windows script ship. `we-do-windows` (the pilot's own story), `book-signing` and `oil-change` are each five chapters, fifteen choices and three endings, validate clean, and send each actor's final choice to a different ending; each has a test file proved to bite against the pre-pass tree, and the door carries all three cards. Nothing else in the shipped game moves.
 
 - **2026-10-18** — Pass 20 built and held: the fourth story is written. `arcs/wrong-numbers.json` and its keyless bundle — five chapters, fifteen choices, three endings, Ada Quill / Emory Pike / Hollis Vane — validate clean, the night advances on every roll, the door carries a fourth card, and `tests/wrong-numbers.test.js` was proved to bite against the pre-pass tree. Nothing is pushed: the one-push-per-week gate puts this in the 2026-10-24 window with the roadmap correction.
 

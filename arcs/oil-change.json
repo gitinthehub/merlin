@@ -1,0 +1,685 @@
+{
+  "id": "oil-change",
+  "title": "The Only Van That Runs",
+  "version": 1,
+  "blurb": "Every van but one dies the same morning, smoking, and the only one that starts is the one nobody works out of.",
+  "pitch": "Nate has a board full of jobs and a season goal on the wall in a note that says HALVORSEN BLDG 2. Isaac sold the account that pays for the year, and he is the reason the vans are dead. Vince sits in the only van that still starts, drives it to every job, and cleans none of the windows.",
+  "characters": [
+    {
+      "id": "nate",
+      "name": "Nate",
+      "threadId": "nate-three-jobs",
+      "traits": [
+        {
+          "id": "board-of-three",
+          "label": "Board of Three",
+          "difficulty": -2,
+          "advantage": false
+        },
+        {
+          "id": "capped-marker",
+          "label": "The Capped Marker",
+          "difficulty": 0,
+          "advantage": true
+        },
+        {
+          "id": "gold-star",
+          "label": "The Gold Star on His Shirt",
+          "difficulty": 1,
+          "advantage": false
+        }
+      ]
+    },
+    {
+      "id": "isaac",
+      "name": "Isaac",
+      "threadId": "isaac-oil",
+      "traits": [
+        {
+          "id": "one-sale",
+          "label": "One Sale in His Life",
+          "difficulty": -2,
+          "advantage": false
+        },
+        {
+          "id": "plan-a",
+          "label": "Plan A",
+          "difficulty": 0,
+          "advantage": true
+        },
+        {
+          "id": "oil-changes",
+          "label": "The Oil Changes He Skipped",
+          "difficulty": 1,
+          "advantage": false
+        }
+      ]
+    },
+    {
+      "id": "vince",
+      "name": "Vince",
+      "threadId": "vince-van",
+      "traits": [
+        {
+          "id": "earbuds-in",
+          "label": "One Earbud In",
+          "difficulty": -2,
+          "advantage": false
+        },
+        {
+          "id": "stillness",
+          "label": "Stillness",
+          "difficulty": 0,
+          "advantage": true
+        },
+        {
+          "id": "straw-mug",
+          "label": "The Straw Mug",
+          "difficulty": 1,
+          "advantage": false
+        }
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "id": "nate-three-jobs",
+      "characterId": "nate",
+      "label": "the board full of jobs and the second Halvorsen building in a note on the chart"
+    },
+    {
+      "id": "isaac-oil",
+      "characterId": "isaac",
+      "label": "the oil changes he skipped and the one sale he has ever made"
+    },
+    {
+      "id": "vince-van",
+      "characterId": "vince",
+      "label": "the only running van, and the difference between driving it and working"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "the-lot",
+      "title": "The Lot",
+      "setting": "It is morning in the lot behind the shop. Every van in the fleet but Vince's died the same morning, and the smoke is still under the roof of the lot. Vince's van has its hood down and the driver's door open, and Vince is in it with one earbud in. The office door is open, the marker is on the desk, and the whiteboard has the three jobs on it. Nate's chart is on the office wall with the HALVORSEN BLDG 2 note on it, and the gold star is on Nate's shirt.",
+      "objective": "Every van in the fleet but Vince's died the same morning, smoking, and three jobs are live, and the only vehicle that starts is the one nobody works out of. Decide what goes on the board, what goes under a hood, and whether the man in the running van gets out of it.",
+      "choices": [
+        {
+          "id": "nate-put-a-name-under-each-job",
+          "label": "Put a name under each of the three jobs on the board",
+          "actor": "nate",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "board-of-three"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You write a name under the bank and a name under the church and a name under the second-floor boardroom at Halvorsen, and you say the names out loud as you write them. There is one van that runs, so the three names are the same three people three times over. You put the hours beside them so nobody can argue about the order. The dead vans are not going to take anybody anywhere.",
+              "next": "the-running-van",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You get as far as the first name and somebody in the hall asks you about the vehicles, and you answer that instead. By the time you come back to it the three jobs are on the board and the names are not. The marker is still uncapped on the desk. Nobody says anything about it.",
+              "next": "the-running-van",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You put a name under each job and the phone on the desk rings before the marker is back in the tray. It is the church asking whether we are still coming, and you say yes before you know what you are answering yes to. The names are on the board underneath the yes.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You put a name under each job and under each name you write what the job costs to be late, in marker, big enough to read from the door. Then you read the names out loud. Nobody argues with the numbers. The board is the plan and the plan is on the wall.",
+              "next": "the-running-van",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "isaac-open-the-hood",
+          "label": "Open the hood of the first van and look under it",
+          "actor": "isaac",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "oil-changes"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You open the hood and the hood is hot under your hand and there is oil on the dipstick. You have been telling yourself the service is coming. Nobody ever did it. The oil changes were yours to do and you did not do them, and the whole lot of vans is the same.",
+              "next": "the-running-van",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You open the hood and then somebody needs you, and then somebody else needs you. By the time you get back to it the hood is down and the crew is out on the jobs. You come away with hot oil on your knuckles and nothing to report.",
+              "next": "the-running-van",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You open the hood and the smoke comes up at you in front of the lot, and everybody looks. Nate looks at you longer than the smoke takes to thin out. You say the van is due for a service, which is true, and it is not the whole of it.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You open the hood and you say it out loud in the hall with the crew standing around, that the oil changes were yours to do and that you never did them. The hall is quiet and nobody writes anything down. The smoke under the roof of the lot is still there while you talk.",
+              "next": "the-running-van",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "vince-stay-in-the-van",
+          "label": "Stay in the running van with the earbuds in",
+          "actor": "vince",
+          "roll": {
+            "die": "d20",
+            "tier": "easy",
+            "tags": [
+              "earbuds-in"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You stay where you are. The music goes and you do not get out. When Nate comes to the window and asks if you are coming, you hold up one finger for wait. He goes away and comes back with the keys to the van and says it is yours for the day.",
+              "next": "the-running-van",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You stay where you are and the morning gets away from you. The music goes around twice. When you look up, Nate is standing at the window of the van with the keys in one hand and the job list in the other. There is the sound of a truck door two streets over.",
+              "next": "the-running-van",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You stay until the crew is out on the jobs, and then you move the van into the middle of the lot because you like the light. You park it where it does not belong. The doors are still open and nobody is in the seat.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You stay where you are and you reach over and put the heater on high, because the smoke comes in under the door of the van. You would like the morning to be survivable. You do not get out. The van is warm and the seat is easy and nobody asks you for anything.",
+              "next": "the-running-van",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-running-van",
+      "title": "The Running Van",
+      "setting": "It is later in the morning in the shop hallway and the office door is open. The whiteboard has the three jobs on it, the marker is on the desk, and the phone has been ringing all morning. Nate's chart is on the office wall with the HALVORSEN BLDG 2 note on it, and the gold star is on Nate's shirt. The bank wants its windows today, the church wants theirs today, and Halvorsen wants the second-floor boardroom done by five. In the lot the smoke under the roof has not moved all morning.",
+      "objective": "There is one van that runs and three jobs that need it, and every client still thinks the job is on. Decide who drives where, what the clients are told, and what goes on the card.",
+      "choices": [
+        {
+          "id": "nate-write-the-cards",
+          "label": "Put each job on a card with a driver and a crew on it",
+          "actor": "nate",
+          "roll": {
+            "die": "d20",
+            "tier": "easy",
+            "tags": [
+              "capped-marker"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You write the three cards and you order them by the clock: the second-floor boardroom at Halvorsen first, because it wants it by five, the bank second, and the church last. One van and one crew, so the order is the plan. You hand the cards out and everybody takes the one you point at. Nobody asks why the church is last.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You write two cards and keep the third in your hand, and by the middle of the day the order is settled anyway: the Halvorsen boardroom first, the bank, then the church. You go and find the ladder yourself. It is not where the card says it is.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You write the three cards and hand them out, and later the church calls and says nobody has come. The church got the card with the bank on it. You fix it by moving the church to the end of the order, and the day is shorter than it was.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You write the three cards and on the back of each one you write what is on the board for that job and the name of the person who is supposed to be doing it. You hand each card to the man whose name is on it. You say the name when you hand it over.",
+              "next": "the-phones",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "isaac-call-the-clients",
+          "label": "Call the three clients and tell them it is handled",
+          "actor": "isaac",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "plan-a"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You call the clients one by one and you say the job is on, today, on time, and you say it three times in the same voice. The bank says thank you. The church says thank you. Halvorsen is the third and Deb is on the phone from there and says she will pass it along, and she sounds relieved.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You get as far as the first client and the words run out of you. The bank asks a fair question about whether we are coming today, and you say you will ring them straight back. The straight back takes the rest of the morning.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You call the three clients and you give them the same answer three times. One of them is the church, and the church talks to people, and by the middle of the day you have said the same words three times and the phone has not rung back once. That is not the same as it going well.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You call the three clients and you tell each of them that every van but one is down, in a voice that makes it sound like a fact about the weather. Every one of them tells you to take my time. You are not sure that any of them meant it.",
+              "next": "the-phones",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "vince-drive-where-the-card-says",
+          "label": "Drive the van wherever the card says and say nothing about it",
+          "actor": "vince",
+          "roll": {
+            "die": "d20",
+            "tier": "easy",
+            "tags": [
+              "stillness"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You take the card with the order on it and you drive the van and the crew to every place on it. The van smells of motor oil and the music is yours. You do not turn the music down for anybody. You get to every place before the crew does and you sit in the driver's seat with the windows up.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You take the card and you go where it says and you cannot find the address, because the card has the name of the job and not the street. You take the card and you go where it says and you drive around for a while with the music on until somebody rings you. The card is on the passenger seat and the paper has gone soft where your thumb has been.",
+              "next": "the-phones",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You take the card and you park at Halvorsen and you do not get out. From a window in the next building over a woman looks down at the van for a while and then goes back inside. You do not look up.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You take the card and you go where it says and you wait in the van with the door open while the crew works. The ladder rides on the van with the crew. Nobody asks you to clean a window.",
+              "next": "the-phones",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-phones",
+      "title": "The Phones",
+      "setting": "It is late morning and the office phone is on hold at the front desk. The three jobs are on the whiteboard. Through the office window you can see the lot, the roof of it, and the far side of the street. The mug of drinking straws is on the desk with VINCE written on it, and it is still almost full. The bank wants its windows today, the church wants theirs today, and Halvorsen wants the second-floor boardroom done by five.",
+      "objective": "Calls to take and one van to fill, and the middle of the morning is nearly gone. Decide who gets called first, what the church is told, and what the running van carries.",
+      "choices": [
+        {
+          "id": "nate-call-deb",
+          "label": "Take Deb's call and ask her about the second building",
+          "actor": "nate",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "gold-star"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "Deb calls and you ask about the second building, and she says there is no answer on that yet. She says the account stays whatever happens today. Then she asks why there is one man in the van in the lot and no ladder. You say the ladder is coming.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "failure": {
+              "text": "Deb calls and she is in a meeting and she says she will call back, and you stand there with the phone in your hand and the lot below the window. The phone goes down and the office is quiet.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "complication": {
+              "text": "Deb calls and you ask about the second building, and she says there are other companies on the list and she cannot promise you anything this year. She says the account is fine. Then she says you have until five or Halvorsen will find somebody else who does windows, and you hear her look out of her window.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You do not ask Deb for the second building first. You ask her what a window company has to look like to be on the list, and she talks for a long time. At the end of it she says the account stays and that you have until five on the second-floor boardroom.",
+              "next": "the-yard",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "isaac-call-the-church",
+          "label": "Call the church and sell the morning",
+          "actor": "isaac",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "one-sale"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You call the church and the man answers, and you tell him the crew is coming and the windows will be done today. You say it the way you said it to Halvorsen at the wrong wedding, and he says the church will be glad about it. He tells you where to let the crew in.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You call the church and the man is not there, and the office of the church is not there either. You ring back and nobody picks up. You leave the message you made and put it on the board with the address marked on it.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You call the church and you talk to the man for a long time, and the key he gives you at the end is for the building across the street. He says it is the same street. You send the crew down the street again with the right number on the card.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You call the church and you call the bank and you call Halvorsen, and you give all three the same answer without stopping to think about the vans. You get a yes out of all three of them. It is the same words each time.",
+              "next": "the-yard",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "vince-strap-the-ladder-on",
+          "label": "Strap the ladder to the roof of the running van",
+          "actor": "vince",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "straw-mug"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You take the ladder down and it fits on the roof of this van. You do the strap up and you check it twice. Then you drive it where it is going and the crew can see the van from the road.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You take the ladder down and it does not fit on this van, and it does not fit on the others, and the others do not start. You put it back where it lives. The crew stands around doing nothing for a while.",
+              "next": "the-yard",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You strap the ladder on and you drive to the church and you park it at the entrance. When you come back to the lot the van is gone and Walt is sitting in it with the music on, and he has not gone anywhere. You get in and you drive it back to the lot.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You strap the ladder on and you drive it to the church and to the bank, and you wait in the van with the door open while the crew works. The ladder comes off after a while and goes back where it lives. Nobody asks you to clean a window.",
+              "next": "the-yard",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-yard",
+      "title": "The Yard",
+      "setting": "It is the middle of the day in the lot behind the shop. The light is flat white and Walt's two boxy crossovers are parked side by side at the back of the lot, one of them with the shiny rims, and Walt is under one of them on a creeper. The company vans are where they stopped this morning, and none of them is going anywhere. There is a smell of motor oil and old coffee. The whiteboard is visible through the open office door with the three jobs on it, and Halvorsen wants the second-floor boardroom done by five.",
+      "objective": "Halvorsen wants the second-floor boardroom done by five, and every van but Vince's stopped this morning. Decide what goes on the card, whether anybody says the thing out loud, and what the van does before the light goes.",
+      "choices": [
+        {
+          "id": "nate-write-the-time-on-the-card",
+          "label": "Write the time on the card for the Halvorsen boardroom and put a name on it",
+          "actor": "nate",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "board-of-three"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You write the second-floor boardroom and the time on the card, and you put a name on it and you read the name out loud in the lot. Nobody argues with the time, because the time is the only part of it that is certain. You put the card on the desk where the van keys are.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You write the second-floor boardroom and the time on the card and you do not put a name on it, and in the middle of the day somebody asks you which van he is taking. You tell him the one with the ladder, and you go and find the ladder yourself. It is not where the card says it is.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You write the second-floor boardroom and the time on the card and you put the name on it, and then the phone rings and it is Deb asking what time the crew will be on the second-floor boardroom. You say you will ring her back with a time. You do not have one, and you go and find somebody instead of a clock.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You write the second-floor boardroom and the time on the card with the name on it, and you write the address, the floor and the key under it. You walk it over to him in the lot. He reads it and puts it in his shirt pocket without a word.",
+              "next": "the-last-hour",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "isaac-ask-where-the-oil-changes-are",
+          "label": "Ask out loud where the oil changes are",
+          "actor": "isaac",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "oil-changes"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You ask out loud where the oil changes are, in the lot, with the crew around, and somebody says nobody ever did them. You say yes, and you say they were yours. The lot goes quiet, and then everybody goes back to what they were doing.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You ask out loud where the oil changes are and the lot is too loud and nobody hears you, and you say it again louder. Then Nate asks you in the office, and you give him a different answer than you gave the lot. Neither of you writes it down.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You ask out loud where the oil changes are and Walt comes out from under the crossover with oil on his face and gives you the answer, which is that they were yours to do and you never did them. He says it to you and not to the lot, and he says it twice.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You ask out loud where the oil changes are and you answer your own question out loud, and you say they were yours and that you never did them. Nobody has to ask anything at all. The crew goes back to work while you are still talking.",
+              "next": "the-last-hour",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "vince-take-the-van-to-halvorsen",
+          "label": "Take the van to Halvorsen and park it at the entrance",
+          "actor": "vince",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "stillness"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You take the van to Halvorsen and you park it at the entrance and you walk back to the shop. You think about the van that died and about whose job the oil was, and you walk the rest of the way without deciding anything. The boardroom is on the second floor and you do not have to go up there.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You take the van to Halvorsen and you park it at the wrong entrance, and you sit in the van and watch the street instead of the block. Somebody has to drive around with the card. The card ends up on the passenger seat of the van and you do not read it again.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You take the van to Halvorsen and park it at the entrance and you come back on foot, and the light is flat white and there is nobody in the lot. You stand in the middle of it for a while with the keys in your hand. The building is quiet at that hour.",
+              "next": "the-last-hour",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You take the van to Halvorsen and park it at the entrance and you sit in it with the engine running and the music on. The crew comes in from the street and sees you sitting there. Nobody says anything about it. The van is warm and the day gets shorter.",
+              "next": "the-last-hour",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-last-hour",
+      "title": "The Last Hour",
+      "setting": "It is the last hour of the day in the lot behind the shop and the light is going flat white. The office door is open and the whiteboard has the three jobs on it. Every van in the fleet but Vince's is dead, and the one that runs is still in the lot with the keys in it. The mug of drinking straws is on the desk with VINCE written on it, and it is still almost full. The day is nearly over.",
+      "objective": "Three jobs, one running van, one crew, and the light going. Vince can drive that van to every job on the card and clean none of the windows, and the second-floor boardroom at Halvorsen is the one that decides whether Nate gets the second building. Decide what gets written down at the end of the day, what gets said about the oil, and who turns the keys off.",
+      "choices": [
+        {
+          "id": "nate-write-the-day-up",
+          "label": "Write the day up on the board and put the hours next to it",
+          "actor": "nate",
+          "roll": {
+            "die": "d20",
+            "tier": "veryHard",
+            "tags": [
+              "gold-star"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You write the three jobs on the board with the hours beside them and the times under them, and you read the names out loud as you write them. The bank, the church and the second-floor boardroom at Halvorsen are all on the board as done when you finish. The man from the bank comes to the counter while you are still writing and asks who was supposed to do the oil changes, so the oil changes are out of the building and a client is asking who was supposed to do them. Nobody turned the keys off, so the keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-three-jobs",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You write the day up and the bank and the church go on the board as done, and the second-floor boardroom at Halvorsen is not on the board, because the light went before you got to it. Nobody said anything about the oil where a client could hear it, so the oil changes never left the building and no client heard a word about them. Nobody turned the keys off either, so the keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-oil-inside",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You write the day up and you are halfway down the hours when the bank calls about the vans and you say the word oil before you know that you are saying it. The man on the other end asks you who was supposed to do the oil changes, so the oil changes are out of the building and a client is asking who was supposed to do them. The bank and the church are done and the second-floor boardroom at Halvorsen is not on the board. Vince has the keys off before you get back to the lot, so the keys are off at the end of the day, and the van is sitting in the lot with the door open.",
+              "next": "end-keys-off",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You write the day up with the names and the hours and the times, and you say each name out loud before you put the marker down. The man from the bank is in the hall when you read them and asks you who was supposed to do the oil changes. The board says the bank, the church and the second-floor boardroom at Halvorsen are all on the board as done, with the hours beside them. The oil changes are out of the building, and a client is asking who was supposed to do them. The keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-three-jobs",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "isaac-say-it-where-it-can-be-heard",
+          "label": "Say the oil thing out loud where it can be heard",
+          "actor": "isaac",
+          "roll": {
+            "die": "d20",
+            "tier": "hard",
+            "tags": [
+              "plan-a"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You say the oil thing out loud in the hall where only the crew can hear it, and it stops there. The oil changes never left the building, and no client heard a word about them. It takes the hour that the second-floor boardroom needed, so the bank and the church are done and the second-floor boardroom at Halvorsen is not on the board. The keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-oil-inside",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You say it out loud in the hallway and it goes further than you meant it to, and the man from the bank hears it and asks who was supposed to do the oil changes. By the time you are finished the oil changes are out of the building and a client is asking who was supposed to do them. The bank and the church are done and the second-floor boardroom at Halvorsen is not on the board. Vince has the keys off by the time you are finished, so the keys are off at the end of the day, and the van is sitting in the lot with the door open.",
+              "next": "end-keys-off",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You say it out loud in the hallway and the man from the church is standing there and he hears all of it. He asks who was supposed to do the oil changes, so the oil changes are out of the building and a client is asking who was supposed to do them. The crew gets the second-floor boardroom done anyway, and by the end of the day the bank, the church and the second-floor boardroom at Halvorsen are all on the board as done. The keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-three-jobs",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You say it out loud to the crew in the back before anybody has to ask you, and you put your name next to it, and it stops there with the crew. The oil changes never left the building, and no client heard a word about them. The hour it took is the hour the second-floor boardroom needed, so the bank and the church are done and the second-floor boardroom at Halvorsen is not on the board. The keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-oil-inside",
+              "resolves": []
+            }
+          }
+        },
+        {
+          "id": "vince-turn-the-keys-off",
+          "label": "Turn the keys off at the end of the day",
+          "actor": "vince",
+          "roll": {
+            "die": "d20",
+            "tier": "medium",
+            "tags": [
+              "earbuds-in"
+            ]
+          },
+          "consequences": {
+            "success": {
+              "text": "You turn the keys off at the end of it and the ladder goes back where it lives. The keys are off at the end of the day, and the van is sitting in the lot with the door open. The bank and the church are done and the second-floor boardroom at Halvorsen is not on the board, because that is the one nobody got to. The oil changes are out of the building, and a client is asking who was supposed to do them.",
+              "next": "end-keys-off",
+              "resolves": []
+            },
+            "failure": {
+              "text": "You drive the running van to every job on the card and you clean none of the windows. The board says the bank, the church and the second-floor boardroom at Halvorsen are all on the board as done, because the crew got to them. The man from the bank has been asking who was supposed to do the oil changes, so the oil changes are out of the building and a client is asking who was supposed to do them. At the end of it the keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-three-jobs",
+              "resolves": []
+            },
+            "complication": {
+              "text": "You never get to the keys, and the order for the second-floor boardroom never came to the window, so the bank and the church are done and the second-floor boardroom at Halvorsen is not on the board. Nobody said anything about the oil where a client could hear it, so the oil changes never left the building and no client heard a word about them. The keys are still in the running van, and it is still going in the lot with the door open.",
+              "next": "end-oil-inside",
+              "resolves": []
+            },
+            "bonus": {
+              "text": "You turn the keys off and you put the ladder back where it lives and you walk the crew back before the light goes. The keys are off at the end of the day, and the van is sitting in the lot with the door open. The bank and the church are done and the second-floor boardroom at Halvorsen is not on the board. The oil changes are out of the building, and a client is asking who was supposed to do them.",
+              "next": "end-keys-off",
+              "resolves": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "end-three-jobs",
+      "title": "Three Jobs",
+      "resolves": [
+        "nate-three-jobs",
+        "isaac-oil",
+        "vince-van"
+      ],
+      "text": "It is the end of the day in the lot behind the shop. The oil changes are out of the building. Isaac was supposed to change them and never did, and a client is asking who was supposed to do them. The keys are still in the running van, and it is still going in the lot with the door open. Vince cleaned no windows today, and nobody said so to him. Nate's chart is on the office wall with the HALVORSEN BLDG 2 note on it, and the gold star is on Nate's shirt. Isaac is still selling. Tomorrow the dead vans are polished and lined up in the front yard with FOR SALE signs, and Nate will say you can't do that, and Isaac will say we marked them down, and Walt will sell the last one to Brendan with a Let's Go Brandon sticker still on the bumper."
+    },
+    {
+      "id": "end-oil-inside",
+      "title": "Nobody Heard",
+      "resolves": [
+        "nate-three-jobs",
+        "isaac-oil",
+        "vince-van"
+      ],
+      "text": "It is the end of the day in the lot behind the shop. The oil changes never left the building. Isaac was supposed to change them and never did, and no client heard a word about them. The keys are still in the running van, and it is still going in the lot with the door open. Vince cleaned no windows today, and nobody said so to him. Nate's chart is on the office wall with the HALVORSEN BLDG 2 note on it, and the gold star is on Nate's shirt. Isaac is still selling. Tomorrow the dead vans are polished and lined up in the front yard with FOR SALE signs, and Nate will say you can't do that, and Isaac will say we marked them down, and Walt will sell the last one to Brendan with a Let's Go Brandon sticker still on the bumper."
+    },
+    {
+      "id": "end-keys-off",
+      "title": "Keys Off",
+      "resolves": [
+        "nate-three-jobs",
+        "isaac-oil",
+        "vince-van"
+      ],
+      "text": "It is the end of the day in the lot behind the shop. The oil changes are out of the building. Isaac was supposed to change them and never did, and a client is asking who was supposed to do them. The keys are off at the end of the day, and the van is sitting in the lot with the door open. Vince cleaned no windows today, and nobody said so to him. Nate's chart is on the office wall with the HALVORSEN BLDG 2 note on it, and the gold star is on Nate's shirt. Isaac is still selling. Tomorrow the dead vans are polished and lined up in the front yard with FOR SALE signs, and Nate will say you can't do that, and Isaac will say we marked them down, and Walt will sell the last one to Brendan with a Let's Go Brandon sticker still on the bumper."
+    }
+  ]
+}

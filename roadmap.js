@@ -152,7 +152,8 @@
         { id: "2.22", name: "Cinder Mile rewrite", status: "done" },
         { id: "2.23", name: "Rewrite tests and proof", status: "done" },
         { id: "2.24", name: "Ending prose obeys the route-independence rule", status: "done" },
-        { id: "2.25", name: "MERLIN bot QA of the shipped build", status: "not started" }
+        { id: "2.25", name: "MERLIN bot QA of the shipped build", status: "not started" },
+        { id: "2.26", name: "We Do Windows arcs", status: "done" }
       ]
     }
   ];

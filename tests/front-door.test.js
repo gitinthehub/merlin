@@ -124,6 +124,9 @@ var Stories;
   require(path.join(root, "arcs/cinder-mile.js"));
   require(path.join(root, "arcs/nickel-coast.js"));
   require(path.join(root, "arcs/wrong-numbers.js"));
+  require(path.join(root, "arcs/we-do-windows.js"));
+  require(path.join(root, "arcs/book-signing.js"));
+  require(path.join(root, "arcs/oil-change.js"));
   if (process.env.MERLIN_HEAD) {
     vm.runInNewContext(read("stories.js"), global, { filename: "stories.js" });
     Stories = global.OronathStories;
@@ -134,7 +137,7 @@ var Stories;
 
 assert(typeof Stories.door === "function", "Stories.door is a function");
 var door = typeof Stories.door === "function" ? Stories.door() : [];
-assert(door.length === 4, "door has 4 rows");
+assert(door.length === 7, "door has 7 rows");
 assert(door[0] && door[0].id === "cinder-mile", "door[0] id cinder-mile");
 assert(door[1] && door[1].id === "pale-hand", "door[1] id pale-hand");
 assert(door[2] && door[2].id === "nickel-coast", "door[2] id nickel-coast");
@@ -144,8 +147,17 @@ assert(door[3] && door[3].id === "wrong-numbers", "door[3] id wrong-numbers");
 assert(door[3] && door[3].playable, "door[3] playable");
 assert(door[3] && !door[3].awaiting, "no awaiting row remains on the door");
 assert(door[3] && door[3].title === "Wrong Numbers", "door[3] title Wrong Numbers");
+assert(door[4] && door[4].id === "we-do-windows", "door[4] id we-do-windows");
+assert(door[4] && door[4].playable, "door[4] playable");
+assert(door[4] && door[4].title === "We Do Windows", "door[4] title We Do Windows");
+assert(door[5] && door[5].id === "book-signing", "door[5] id book-signing");
+assert(door[5] && door[5].playable, "door[5] playable");
+assert(door[5] && door[5].title === "The Signed Copy", "door[5] title The Signed Copy");
+assert(door[6] && door[6].id === "oil-change", "door[6] id oil-change");
+assert(door[6] && door[6].playable, "door[6] playable");
+assert(door[6] && door[6].title === "The Only Van That Runs", "door[6] title The Only Van That Runs");
 
-var doorIds = { "cinder-mile": true, "pale-hand": true, "nickel-coast": true, "wrong-numbers": true };
+var doorIds = { "cinder-mile": true, "pale-hand": true, "nickel-coast": true, "wrong-numbers": true, "we-do-windows": true, "book-signing": true, "oil-change": true };
 var reg = global.OronathArcBundles || {};
 assert(reg["last-signal"], "last-signal is registered");
 assert(!doorIds["last-signal"], "last-signal is registered and not a door row");

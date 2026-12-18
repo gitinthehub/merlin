@@ -66,7 +66,10 @@
     { id: "cinder-mile" },
     { id: "pale-hand" },
     { id: "nickel-coast" },
-    { id: "wrong-numbers" }
+    { id: "wrong-numbers" },
+    { id: "we-do-windows" },
+    { id: "book-signing" },
+    { id: "oil-change" }
   ];
 
   function list() {
